@@ -6,7 +6,7 @@
 <title>Prajwal Pujari · AI/ML Systems &amp; LLM Inference Engineer</title>
 <meta name="description" content="Systems engineer building continuous-batching runtimes, Paged KV-cache allocators, and quantization engines for LLMs on consumer GPUs.">
 <link rel="canonical" href="https://prajwal-pujari.vercel.app">
-<meta name="theme-color" content="#F5F2EA">
+<meta name="theme-color" content="#FAF6EE" id="theme-color-meta">
 
 <!-- OpenGraph / Social Metadata -->
 <meta property="og:type" content="website">
@@ -61,59 +61,85 @@
   ]
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23181512'/><path d='M9 23V9h5.8c2.6 0 4.2 1.3 4.2 3.5S17.4 16 14.8 16H11.8V23H9zm2.8-9.2h2.7c1.1 0 1.8-.5 1.8-1.3s-.7-1.3-1.8-1.3h-2.7v2.6zM20.5 23v-4.5H23V23h-2.5z' fill='%23FAF6EE'/><rect x='20.5' y='9' width='2.5' height='7' fill='%23E67E5A'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
   try {
-    var saved = localStorage.getItem("theme");
-    if (saved) {
-      document.documentElement.dataset.theme = saved;
-    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    if (localStorage.getItem("theme") === "dark") {
       document.documentElement.dataset.theme = "dark";
+      var meta = document.getElementById("theme-color-meta");
+      if (meta) meta.setAttribute("content", "#11100E");
     }
   } catch (e) {}
 </script>
 <style>
   :root {
-    --bg: #F5F2EB;
-    --bg-subtle: #ECE7DD;
-    --surface: #FFFFFF;
-    --border: #E2DCCF;
-    --border-light: #ECE7DE;
-    --text: #1C1B18;
-    --text-muted: #57534D;
-    --text-dim: #858076;
-    --accent: #9A3412;
-    --accent-bg: #FBEFE9;
-    --accent-hover: #C2410C;
-    --green: #15803D;
-    --green-bg: #ECFDF5;
-    --card-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
-    --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --bg: #FAF6EE;
+    --bg-subtle: #F2ECE0;
+    --surface: #F7F2E7;
+    --nav-bg: rgba(250, 246, 238, 0.9);
+    --border: #DDD5C7;
+    --border-strong: #1D1A16;
+    --text: #1D1A16;
+    --text-muted: #574F46;
+    --text-dim: #736A5E;
+    --accent: #8C2D19;
+    --accent-hover: #722211;
+    --accent-soft: rgba(140, 45, 25, 0.08);
+    --measured: #15803D;
+    --measured-bg: rgba(21, 128, 61, 0.08);
+    --measured-border: rgba(21, 128, 61, 0.24);
+    --term-bg: #181512;
+    --term-surface: #221E1A;
+    --term-border: #322C26;
+    --term-text: #EDE8DE;
+    --term-muted: #B6AEA2;
+    --term-accent: #E67E5A;
+    --term-green: #4ADE80;
   }
 
   [data-theme="dark"] {
-    --bg: #090A0D;
-    --bg-subtle: #121318;
-    --surface: #14151B;
-    --border: #22242E;
-    --border-light: #1A1C24;
-    --text: #F3F4F6;
-    --text-muted: #9CA3AF;
-    --text-dim: #6B7280;
-    --accent: #FB923C;
-    --accent-bg: rgba(251, 146, 60, 0.1);
-    --accent-hover: #FDBA74;
-    --green: #34D399;
-    --green-bg: rgba(52, 211, 153, 0.08);
-    --card-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.5);
-    --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --bg: #11100E;
+    --bg-subtle: #191714;
+    --surface: #161411;
+    --nav-bg: rgba(17, 16, 14, 0.9);
+    --border: #2C2823;
+    --border-strong: #EDE8DE;
+    --text: #F3EFE7;
+    --text-muted: #B0A89D;
+    --text-dim: #8D857A;
+    --accent: #E67E5A;
+    --accent-hover: #F29A7C;
+    --accent-soft: rgba(230, 126, 90, 0.11);
+    --measured: #4ADE80;
+    --measured-bg: rgba(74, 222, 128, 0.09);
+    --measured-border: rgba(74, 222, 128, 0.26);
+    --term-bg: #1A1714;
+    --term-surface: #231F1B;
+    --term-border: #342E28;
+    --term-text: #F3EFE7;
+    --term-muted: #B0A89D;
+    --term-accent: #E67E5A;
+    --term-green: #4ADE80;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--text);
+  }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -135,26 +161,34 @@
   body {
     background-color: var(--bg);
     color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 15px;
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15.5px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.2s ease, color 0.2s ease;
+    overflow-x: hidden;
   }
 
-  /* TOP NAVIGATION */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  /* EDITORIAL TOP BAR */
   .top-nav {
     border-bottom: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: var(--card-shadow);
   }
   .nav-inner {
-    max-width: 720px;
+    max-width: 1060px;
     margin: 0 auto;
-    padding: 12px 22px;
+    padding: 13px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -162,18 +196,28 @@
   }
   .nav-brand {
     font-family: 'Newsreader', Georgia, serif;
-    font-size: 1.25rem;
+    font-size: 1.32rem;
     font-weight: 500;
     color: var(--text);
     text-decoration: none;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .brand-edition {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
   }
   .nav-right {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 18px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
+    font-size: 0.77rem;
   }
   .nav-link {
     color: var(--text-muted);
@@ -181,333 +225,446 @@
     transition: color 0.15s ease;
   }
   .nav-link:hover {
-    color: var(--text);
+    color: var(--accent);
   }
   .theme-btn {
-    background: var(--bg-subtle);
+    background: transparent;
     border: 1px solid var(--border);
-    padding: 5px 11px;
-    border-radius: 6px;
+    padding: 5px 10px;
+    border-radius: 4px;
     cursor: pointer;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     color: var(--text);
     font-weight: 500;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease;
+    transition: border-color 150ms ease, transform 150ms ease;
   }
   .theme-btn:hover {
-    border-color: var(--text-dim);
+    border-color: var(--accent);
   }
   .theme-btn:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
+  }
+  .theme-btn svg {
+    width: 13px;
+    height: 13px;
   }
 
-  /* MAIN CONTAINER */
+  /* PAGE SHELL */
   .container {
-    max-width: 720px;
+    max-width: 1060px;
     margin: 0 auto;
-    padding: 36px 20px 100px;
+    padding: 44px 24px 92px;
   }
 
-  /* SECTION CARDS (PATTERN A) */
-  .section-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 32px 30px;
-    margin-bottom: 24px;
-    box-shadow: var(--card-shadow), var(--rim-light);
-    transition: border-color 0.15s ease;
-  }
-  @media (max-width: 640px) {
-    .section-card {
-      padding: 24px 18px;
-      margin-bottom: 18px;
-    }
-    .nav-inner {
-      padding: 10px 16px;
-    }
-    .nav-right {
-      gap: 10px;
-      font-size: 0.76rem;
-    }
+  /* MONOGRAPH + TERMINAL HERO SPLIT */
+  .hero-split {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 40px;
+    align-items: start;
+    padding-bottom: 44px;
+    border-bottom: 2px solid var(--border-strong);
   }
 
-  .card-tag {
+  .monograph-kicker {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
     color: var(--accent);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     font-weight: 600;
-    margin-bottom: 6px;
+    margin-bottom: 12px;
   }
 
-  .card-header-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    margin-bottom: 20px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border-light);
-  }
-
-  .card-section-title {
+  .hero-title {
     font-family: 'Newsreader', Georgia, serif;
-    font-size: 1.45rem;
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    color: var(--text);
-  }
-
-  .card-section-meta {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.76rem;
-    color: var(--text-dim);
-  }
-
-  /* HEADER & PROFILE STYLES */
-  .name {
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: 2.5rem;
-    font-weight: 500;
+    font-size: clamp(2.15rem, 3.6vw, 2.9rem);
+    font-weight: 400;
     letter-spacing: -0.025em;
-    line-height: 1.15;
-    margin-bottom: 6px;
+    line-height: 1.12;
     color: var(--text);
+    margin-bottom: 14px;
   }
-  .role {
-    font-size: 1.02rem;
-    color: var(--text-muted);
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--text-dim);
     margin-bottom: 16px;
   }
-  .intro {
-    font-size: 1rem;
-    color: var(--text);
+
+  .hero-intro {
+    font-size: 1.02rem;
+    color: var(--text-muted);
     line-height: 1.7;
-    margin-bottom: 18px;
+    max-width: 52ch;
+    margin-bottom: 22px;
   }
-  .links {
+
+  .hero-links {
     display: flex;
-    gap: 16px;
     flex-wrap: wrap;
-    font-size: 0.88rem;
+    gap: 10px 18px;
     font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
   }
-  .links a {
+  .hero-links a {
     color: var(--accent);
     text-decoration: none;
-    transition: color 0.15s ease;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 1px;
+    transition: border-color 150ms ease, color 150ms ease;
   }
-  .links a:hover {
+  .hero-links a:hover {
+    border-bottom-color: var(--accent);
     color: var(--accent-hover);
-    text-decoration: underline;
   }
 
-  /* HARDWARE CONTEXT STAMP */
-  .hardware-stamp {
-    display: inline-flex;
+  /* LIVE CLI TERMINAL DRAWER */
+  .terminal {
+    background: var(--term-bg);
+    color: var(--term-text);
+    border: 1px solid var(--term-border);
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: 'JetBrains Mono', monospace;
+    box-shadow: 0 18px 40px -18px rgba(24, 21, 18, 0.35);
+  }
+  .term-bar {
+    background: var(--term-surface);
+    border-bottom: 1px solid var(--term-border);
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
     gap: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 8px 12px;
-    margin-top: 18px;
-    line-height: 1.45;
+    flex-wrap: wrap;
   }
-  .stamp-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--green);
-    flex-shrink: 0;
+  .term-tabs {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .term-tab {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--term-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+  .term-tab:hover {
+    color: var(--term-text);
+  }
+  .term-tab.active {
+    background: var(--term-bg);
+    color: var(--term-accent);
+    border-color: var(--term-border);
+    font-weight: 600;
+  }
+  .term-copy {
+    background: var(--term-bg);
+    border: 1px solid var(--term-border);
+    color: var(--term-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: color 140ms ease, border-color 140ms ease;
+  }
+  .term-copy:hover {
+    color: var(--term-text);
+    border-color: var(--term-muted);
+  }
+  .term-copy.copied {
+    color: var(--term-green);
+    border-color: rgba(74, 222, 128, 0.4);
+  }
+  .term-body {
+    padding: 16px;
+    font-size: 0.78rem;
+    line-height: 1.65;
+    font-variant-numeric: tabular-nums;
+  }
+  .term-cmd {
+    color: var(--term-text);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--term-border);
+    overflow-wrap: anywhere;
+  }
+  .term-prompt {
+    color: var(--term-accent);
+    margin-right: 6px;
+  }
+  .term-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 3px 0;
+  }
+  .term-key {
+    color: var(--term-muted);
+  }
+  .term-val {
+    color: var(--term-text);
+    text-align: right;
+  }
+  .term-val-ok {
+    color: var(--term-green);
+  }
+  .term-val-warn {
+    color: var(--term-accent);
+  }
+  .term-foot {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--term-border);
+    font-size: 0.71rem;
+    color: var(--term-muted);
   }
 
-  /* PROJECT ENTRIES */
-  .project {
-    margin-bottom: 30px;
-    padding-bottom: 26px;
-    border-bottom: 1px solid var(--border-light);
+  /* EDITORIAL SECTION HEADERS */
+  .section-block {
+    padding-top: 48px;
   }
-  .project:last-child {
-    border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
-  }
-  .project-header {
+  .section-head {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+    flex-wrap: wrap;
     gap: 12px;
+    padding-bottom: 12px;
     margin-bottom: 8px;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .section-head-left {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  .section-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .section-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* EDITORIAL CHAPTER ROWS FOR SYSTEMS RUNTIMES */
+  .runtime-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .runtime-row {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    gap: 28px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .runtime-row:last-child {
+    border-bottom: none;
+  }
+
+  .runtime-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .runtime-title-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+  .runtime-title-wrap {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.38rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
   }
   .project-name {
-    font-size: 1.2rem;
-    font-weight: 600;
     color: var(--text);
     text-decoration: none;
-    letter-spacing: -0.01em;
   }
   .project-name:hover {
     color: var(--accent);
   }
   .project-tag {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
+    font-size: 0.71rem;
+    font-variant-numeric: tabular-nums;
     color: var(--text-dim);
-    background: var(--bg-subtle);
-    padding: 2px 7px;
-    border-radius: 4px;
     border: 1px solid var(--border);
-  }
-  .project-desc {
-    color: var(--text-muted);
-    font-size: 0.93rem;
-    line-height: 1.62;
-    margin-bottom: 10px;
+    background: var(--surface);
+    padding: 1px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
   }
 
-  /* PIP INSTALL SNIPPET */
-  .pip-row {
-    margin: 10px 0 12px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  /* INLINE PIP CHIP */
   .pip-chip {
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    background: var(--term-bg);
+    color: var(--term-text);
+    border: 1px solid var(--term-border);
+    border-radius: 4px;
     padding: 5px 10px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.78rem;
-    color: var(--text);
+    font-size: 0.73rem;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    justify-content: space-between;
+    gap: 10px;
+    max-width: 100%;
     cursor: pointer;
-    transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
+    text-align: left;
+    transition: border-color 150ms ease, transform 150ms ease;
+  }
+  .pip-chip span:first-child {
+    overflow-wrap: anywhere;
   }
   .pip-chip:hover {
-    border-color: var(--text-dim);
-    background: var(--surface);
+    border-color: var(--term-accent);
   }
   .pip-chip:active {
-    transform: scale(0.97);
+    transform: scale(0.98);
   }
   .pip-chip.copied {
-    border-color: var(--green);
-    color: var(--green);
-    background: var(--green-bg);
+    border-color: var(--term-green);
+    color: var(--term-green);
   }
   .copy-label {
-    font-size: 0.7rem;
-    color: var(--text-dim);
+    font-size: 0.67rem;
+    color: var(--term-muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
+    flex-shrink: 0;
   }
   .pip-chip.copied .copy-label {
-    color: var(--green);
+    color: var(--term-green);
     font-weight: 600;
   }
 
-  .project-stats {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    color: var(--green);
-    margin-bottom: 10px;
-    font-weight: 500;
-  }
   .project-links {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.82rem;
+    font-size: 0.77rem;
     flex-wrap: wrap;
   }
   .project-links a {
     color: var(--text-dim);
     text-decoration: none;
-    transition: color 0.15s ease;
+    transition: color 150ms ease;
   }
   .project-links a:hover {
     color: var(--accent);
   }
 
-  /* PROGRESSIVE DISCLOSURE DETAILS */
-  .project-breakdown {
-    margin-top: 14px;
-    border-top: 1px dashed var(--border-light);
-    padding-top: 10px;
+  .runtime-body {
+    min-width: 0;
   }
-  .breakdown-toggle {
+  .project-desc {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    line-height: 1.66;
+    margin-bottom: 10px;
+  }
+  .project-stats {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.78rem;
-    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+    color: var(--measured);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  /* EXPANDABLE SILICON PROOF */
+  .breakdown-toggle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
     cursor: pointer;
     list-style: none;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     user-select: none;
-    padding: 3px 0;
-    transition: color 0.15s ease;
+    padding: 2px 0;
   }
   .breakdown-toggle::-webkit-details-marker {
     display: none;
   }
   .breakdown-toggle:hover {
-    color: var(--text);
+    text-decoration: underline;
   }
   .toggle-icon {
     display: inline-block;
-    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 160ms ease;
     font-size: 0.7rem;
   }
   details[open] .toggle-icon {
     transform: rotate(90deg);
   }
   .breakdown-content {
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 14px 16px;
-    margin-top: 8px;
+    margin-top: 10px;
+    padding: 12px 16px;
+    border-left: 2px solid var(--accent);
+    background: var(--surface);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
     font-size: 0.86rem;
-    line-height: 1.55;
-  }
-  .breakdown-item {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    line-height: 1.56;
   }
   .breakdown-label {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--text-dim);
+    font-size: 0.69rem;
+    color: var(--accent);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     font-weight: 600;
+    margin-bottom: 2px;
   }
   .breakdown-text {
     color: var(--text-muted);
   }
 
-  /* UPSTREAM CONTRIBUTIONS TABLE */
+  /* UPSTREAM PATCH LEDGER */
   .table-wrap {
     overflow-x: auto;
-    margin-top: 6px;
+    margin-top: 14px;
   }
   .pr-table {
     width: 100%;
@@ -516,26 +673,31 @@
   }
   .pr-table th {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     color: var(--text-dim);
     text-align: left;
     padding: 8px 10px;
     border-bottom: 1px solid var(--border);
     font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
   }
   .pr-table td {
-    padding: 11px 10px;
-    border-bottom: 1px solid var(--border-light);
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
     color: var(--text-muted);
-    line-height: 1.5;
+    line-height: 1.52;
+    vertical-align: top;
+  }
+  .pr-table tr:last-child td {
+    border-bottom: none;
   }
   .pr-table tr:hover td {
-    background: var(--bg-subtle);
+    background: var(--surface);
   }
   .pr-id {
     font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
     color: var(--accent);
     text-decoration: none;
     font-weight: 600;
@@ -546,31 +708,53 @@
   }
   .pr-file {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     color: var(--text-dim);
     display: block;
-    margin-top: 2px;
+    margin-top: 4px;
+  }
+  .pr-inline-link {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .pr-inline-link:hover {
+    text-decoration: underline;
   }
   .badge-merged {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.74rem;
-    color: var(--green);
-    background: var(--green-bg);
-    padding: 2px 7px;
-    border-radius: 4px;
+    font-size: 0.72rem;
+    color: var(--measured);
+    background: var(--measured-bg);
+    padding: 2px 8px;
+    border-radius: 3px;
     white-space: nowrap;
-    border: 1px solid rgba(21, 128, 61, 0.2);
+    border: 1px solid var(--measured-border);
+    display: inline-block;
   }
 
-  /* WORKBENCH CARD */
+  /* BOTTOM EDITORIAL + DARK INK SPLIT */
+  .bottom-split {
+    margin-top: 48px;
+    padding-top: 36px;
+    border-top: 2px solid var(--border-strong);
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 32px;
+    align-items: stretch;
+  }
+  .workbench-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
   .workbench-status {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--text-dim);
+    font-size: 0.73rem;
+    color: var(--accent);
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 8px;
+    margin: 10px 0;
   }
   .pulse-dot {
     width: 7px;
@@ -580,55 +764,76 @@
     display: inline-block;
   }
   .workbench-text {
-    font-size: 0.93rem;
+    font-size: 0.95rem;
     color: var(--text-muted);
-    line-height: 1.62;
+    line-height: 1.66;
   }
 
-  /* AUDIT SERVICE CALLOUT */
-  .audit-desc {
-    color: var(--text-muted);
-    font-size: 0.93rem;
-    line-height: 1.62;
-    margin-bottom: 16px;
+  .audit-ink-panel {
+    background: var(--term-bg);
+    color: var(--term-text);
+    border: 1px solid var(--term-border);
+    border-radius: 8px;
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
   }
-  .audit-meta {
+  .audit-ink-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--term-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .audit-ink-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--term-text);
+    margin-bottom: 10px;
+  }
+  .audit-ink-desc {
+    font-size: 0.92rem;
+    color: var(--term-muted);
+    line-height: 1.62;
+    margin-bottom: 18px;
+  }
+  .audit-ink-meta {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--term-border);
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.82rem;
-    padding-top: 14px;
-    border-top: 1px solid var(--border-light);
+    font-size: 0.78rem;
   }
-  .audit-price-tag {
-    color: var(--text);
-    font-weight: 500;
-  }
-  .audit-link {
-    color: var(--bg);
-    background: var(--text);
+  .audit-cta-btn {
+    background: var(--term-accent);
+    color: #181512;
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 600;
     padding: 7px 14px;
-    border-radius: 5px;
-    transition: opacity 0.15s ease, transform 150ms ease;
+    border-radius: 4px;
+    transition: opacity 150ms ease, transform 150ms ease;
   }
-  .audit-link:hover {
+  .audit-cta-btn:hover {
     opacity: 0.9;
   }
-  .audit-link:active {
+  .audit-cta-btn:active {
     transform: scale(0.97);
   }
 
   /* FOOTER */
   .footer {
-    margin-top: 40px;
-    padding-top: 24px;
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 20px 24px 48px;
     border-top: 1px solid var(--border);
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-family: 'JetBrains Mono', monospace;
     color: var(--text-dim);
     display: flex;
@@ -642,7 +847,35 @@
     text-decoration: none;
   }
   .footer a:hover {
-    color: var(--text);
+    color: var(--accent);
+  }
+
+  @media (max-width: 880px) {
+    .hero-split,
+    .runtime-row,
+    .bottom-split {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    .container {
+      padding: 28px 18px 64px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .nav-inner {
+      padding: 10px 16px;
+    }
+    .nav-hide-sm {
+      display: none;
+    }
+    .brand-edition {
+      display: none;
+    }
+    .nav-right {
+      gap: 12px;
+      font-size: 0.74rem;
+    }
   }
 </style>
 </head>
@@ -651,14 +884,18 @@
 <!-- TOP NAVIGATION -->
 <nav class="top-nav">
   <div class="nav-inner">
-    <a href="/" class="nav-brand">Prajwal Pujari</a>
+    <a href="/" class="nav-brand">
+      <span>Prajwal Pujari</span>
+      <span class="brand-edition">Inference Systems</span>
+    </a>
     <div class="nav-right">
-      <a href="#projects" class="nav-link">Projects</a>
-      <a href="#upstream" class="nav-link">Upstream</a>
-      <a href="#workbench" class="nav-link">Workbench</a>
+      <a href="#projects" class="nav-link">Runtimes</a>
+      <a href="#upstream" class="nav-link nav-hide-sm">Upstream</a>
+      <a href="#workbench" class="nav-link nav-hide-sm">Workbench</a>
       <a href="/audit.html" class="nav-link">Audit</a>
       <button class="theme-btn" onclick="toggleTheme()" id="theme-btn" aria-label="Toggle light or dark mode">
-        <span id="theme-icon">🌙</span> <span id="theme-label">Dark</span>
+        <span id="theme-icon" aria-hidden="true"></span>
+        <span id="theme-label">Dark</span>
       </button>
     </div>
   </div>
@@ -666,379 +903,381 @@
 
 <main class="container">
 
-  <!-- SECTION 01: PROFILE CARD -->
-  <section class="section-card" id="profile">
-    <div class="card-tag">01 // PROFILE &amp; TESTBED</div>
-    <header class="header">
-      <h1 class="name">Prajwal Pujari</h1>
-      <div class="role">Systems &amp; LLM inference engineer · Karnataka, India</div>
-      <p class="intro">
-        I build inference runtimes, memory allocators, and quantization tools for running LLMs on consumer GPUs. Most of my work targets low latency and memory efficiency on single-card systems.
+  <!-- EDITORIAL MONOGRAPH + TERMINAL HERO -->
+  <section class="hero-split" id="profile">
+    <div>
+      <div class="monograph-kicker">Inference Systems Monograph · Karnataka, India</div>
+      <h1 class="hero-title">Making consumer GPUs serve <em>frontier weights</em> honestly.</h1>
+      <div class="hero-role">Prajwal Pujari · AI/ML Systems &amp; LLM Inference Engineer</div>
+      <p class="hero-intro">
+        I build continuous-batching runtimes, paged KV-cache allocators, discrete-event simulators, and quantization engines for consumer GPUs—benchmarking everything on real hardware without synthetic defaults.
       </p>
-      <div class="links">
+      <div class="hero-links">
         <a href="https://github.com/Prajwal7-2002" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://huggingface.co/prajwalpujari16" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>
-        <a href="https://pypi.org/user/Prajwal2002PI/" target="_blank" rel="noopener noreferrer">PyPI Profile ↗</a>
+        <a href="https://pypi.org/user/Prajwal2002PI/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
         <a href="https://www.linkedin.com/in/prajwal-pujari-mn9964" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a href="mailto:prajwalpujari16@gmail.com">Direct Email ↗</a>
+        <a href="mailto:prajwalpujari16@gmail.com">prajwalpujari16@gmail.com ↗</a>
       </div>
-
-      <!-- HARDWARE CONTEXT STAMP -->
-      <div class="hardware-stamp">
-        <span class="stamp-dot"></span>
-        <span>Profiled on constrained silicon: <strong>NVIDIA RTX 3050 Laptop (6GB VRAM, 70W TGP, PCIe 4.0 x4)</strong> · PyTorch 2.5 · CUDA 12.4</span>
-      </div>
-    </header>
-  </section>
-
-  <!-- SECTION 02: OPEN SOURCE ENGINES -->
-  <section class="section-card" id="projects">
-    <div class="card-tag">02 // SYSTEMS RUNTIMES</div>
-    <div class="card-header-row">
-      <h2 class="card-section-title">Open Source Projects</h2>
-      <span class="card-section-meta">6 on PyPI · 7 projects</span>
     </div>
 
-    <!-- streamspec -->
-    <article class="project">
-      <div class="project-header">
-        <a href="https://github.com/Prajwal7-2002/streamspec" target="_blank" rel="noopener noreferrer" class="project-name">streamspec</a>
-        <span class="project-tag">v1.2.0 · AGPL-3.0</span>
+    <!-- INTERACTIVE PROOF TERMINAL -->
+    <div class="terminal" aria-label="Interactive silicon proof terminal">
+      <div class="term-bar">
+        <div class="term-tabs" role="tablist">
+          <button type="button" class="term-tab active" data-term="streamspec" onclick="selectTerm('streamspec')">streamspec</button>
+          <button type="button" class="term-tab" data-term="mini" onclick="selectTerm('mini')">mini-infer</button>
+          <button type="button" class="term-tab" data-term="bench" onclick="selectTerm('bench')">bench/fit</button>
+          <button type="button" class="term-tab" data-term="testbed" onclick="selectTerm('testbed')">testbed</button>
+        </div>
+        <button type="button" class="term-copy" id="term-copy-btn" onclick="copyTermCmd()">copy</button>
       </div>
-      <p class="project-desc">
-        Aims to run models larger than VRAM (target: 70B-class on 8–16 GB GPUs, not yet measured) by streaming layers from disk or host RAM into GPU memory while previous layers are computing. Prefetches the next layer asynchronously over PCIe so the GPU doesn't stall waiting on I/O.
-      </p>
+      <div class="term-body" id="term-body"></div>
+    </div>
+  </section>
 
-      <div class="pip-row">
-        <button class="pip-chip" onclick="copyPip('pip install streamspec', this)" title="Click to copy command">
-          <span>$ pip install streamspec</span>
-          <span class="copy-label">copy</span>
-        </button>
+  <!-- SECTION 02: OPEN SOURCE SYSTEMS RUNTIMES -->
+  <section class="section-block" id="projects">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">02 //</span>
+        <h2 class="section-title">Open Source Runtimes &amp; Tools</h2>
       </div>
+      <span class="section-meta">6 on PyPI · 7 projects</span>
+    </div>
 
-      <div class="project-stats">1.85x fewer target-model weight sweeps · 93.9% prefetch overlap (measured, Qwen2.5 1.5B + 0.5B draft)</div>
+    <div class="runtime-list">
 
-      <div class="project-links">
-        <a href="https://github.com/Prajwal7-2002/streamspec" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://pypi.org/project/streamspec/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
-        <a href="https://huggingface.co/spaces/prajwalpujari16/streamspec" target="_blank" rel="noopener noreferrer">Hugging Face Space ↗</a>
-        <a href="https://colab.research.google.com/github/Prajwal7-2002/streamspec/blob/main/notebooks/streamspec_70b_benchmark.ipynb" target="_blank" rel="noopener noreferrer">Colab Notebook ↗</a>
-      </div>
-
-      <details class="project-breakdown">
-        <summary class="breakdown-toggle">
-          <span class="toggle-icon">▸</span>
-          <span>Architecture breakdown &amp; silicon proof</span>
-        </summary>
-        <div class="breakdown-content">
-          <div class="breakdown-item">
-            <div class="breakdown-label">The Bottleneck</div>
-            <div class="breakdown-text">70B parameter models require ~140 GB FP16 VRAM. Running on an 8GB or 16GB consumer GPU forces CPU/NVMe layer swapping, where single-token sequential passes stall the CUDA cores while waiting on PCIe bus transfers.</div>
+      <!-- streamspec -->
+      <article class="runtime-row">
+        <div class="runtime-rail">
+          <div class="runtime-title-row">
+            <h3 class="runtime-title-wrap"><a href="https://github.com/Prajwal7-2002/streamspec" target="_blank" rel="noopener noreferrer" class="project-name">streamspec</a></h3>
+            <span class="project-tag">v1.2.0 · AGPL-3.0</span>
           </div>
-          <div class="breakdown-item">
-            <div class="breakdown-label">The Mechanism</div>
-            <div class="breakdown-text">Double-buffered pinned memory ring buffer that prefetches layer L+1 over DMA while layer L computes on GPU, hiding most transfer time behind compute (93.9% overlap measured). Dynamic EMA modulates speculative draft candidate length K based on live acceptance rates.</div>
-          </div>
-          <div class="breakdown-item">
-            <div class="breakdown-label">Silicon Verification</div>
-            <div class="breakdown-text">On an RTX 3050 (6GB) with real Qwen2.5-1.5B (target) and 0.5B (draft) weights: 13 target weight sweeps instead of 24 (1.85x fewer) with output identical to the target model. 70B-class runs are not measured yet. 10/10 tests in CI.</div>
+          <button class="pip-chip" onclick="copyPip('pip install streamspec', this)" title="Click to copy command">
+            <span>$ pip install streamspec</span>
+            <span class="copy-label">copy</span>
+          </button>
+          <div class="project-links">
+            <a href="https://github.com/Prajwal7-2002/streamspec" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://pypi.org/project/streamspec/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
+            <a href="https://huggingface.co/spaces/prajwalpujari16/streamspec" target="_blank" rel="noopener noreferrer">HF Space ↗</a>
+            <a href="https://colab.research.google.com/github/Prajwal7-2002/streamspec/blob/main/notebooks/streamspec_70b_benchmark.ipynb" target="_blank" rel="noopener noreferrer">Colab ↗</a>
           </div>
         </div>
-      </details>
-    </article>
+        <div class="runtime-body">
+          <p class="project-desc">
+            Aims to run models larger than VRAM (target: 70B-class on 8–16 GB GPUs, not yet measured) by streaming layers from disk or host RAM into GPU memory while previous layers are computing. Prefetches the next layer asynchronously over PCIe so the GPU doesn't stall waiting on I/O.
+          </p>
+          <div class="project-stats">1.85x fewer target-model weight sweeps · 93.9% prefetch overlap (measured, Qwen2.5 1.5B + 0.5B draft)</div>
+          <details>
+            <summary class="breakdown-toggle">
+              <span class="toggle-icon">▸</span>
+              <span>Architecture breakdown &amp; silicon proof</span>
+            </summary>
+            <div class="breakdown-content">
+              <div>
+                <div class="breakdown-label">The Bottleneck</div>
+                <div class="breakdown-text">70B parameter models require ~140 GB FP16 VRAM. Running on an 8GB or 16GB consumer GPU forces CPU/NVMe layer swapping, where single-token sequential passes stall the CUDA cores while waiting on PCIe bus transfers.</div>
+              </div>
+              <div>
+                <div class="breakdown-label">The Mechanism</div>
+                <div class="breakdown-text">Double-buffered pinned memory ring buffer that prefetches layer L+1 over DMA while layer L computes on GPU, hiding most transfer time behind compute (93.9% overlap measured). Dynamic EMA modulates speculative draft candidate length K based on live acceptance rates.</div>
+              </div>
+              <div>
+                <div class="breakdown-label">Silicon Verification</div>
+                <div class="breakdown-text">On an RTX 3050 (6GB) with real Qwen2.5-1.5B (target) and 0.5B (draft) weights: 13 target weight sweeps instead of 24 (1.85x fewer) with output identical to the target model. 70B-class runs are not measured yet. 10/10 tests in CI.</div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
 
-    <!-- mini-infer -->
-    <article class="project">
-      <div class="project-header">
-        <a href="https://github.com/Prajwal7-2002/mini-infer" target="_blank" rel="noopener noreferrer" class="project-name">mini-infer</a>
-        <span class="project-tag">v0.3.0 · PyPI</span>
-      </div>
-      <p class="project-desc">
-        A continuous-batching inference engine built in pure PyTorch. Implements paged KV-cache memory allocation, radix prefix caching, iteration-level scheduling, speculative decoding, and an OpenAI-compatible HTTP server with tool calling and FIM completions.
-      </p>
-
-      <div class="pip-row">
-        <button class="pip-chip" onclick="copyPip('pip install mini-infer', this)" title="Click to copy command">
-          <span>$ pip install mini-infer</span>
-          <span class="copy-label">copy</span>
-        </button>
-      </div>
-
-      <div class="project-stats">26.4 tok/s at c=4 on RTX 3050 (3.1x batch speedup) · 2.2x–7.0x prefix-cache TTFT</div>
-
-      <div class="project-links">
-        <a href="https://github.com/Prajwal7-2002/mini-infer" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://pypi.org/project/mini-infer/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
-        <a href="https://huggingface.co/spaces/prajwalpujari16/mini-infer" target="_blank" rel="noopener noreferrer">Hugging Face Space ↗</a>
-        <a href="https://prajwal7-2002.github.io/mini-infer/" target="_blank" rel="noopener noreferrer">Docs ↗</a>
-      </div>
-
-      <details class="project-breakdown">
-        <summary class="breakdown-toggle">
-          <span class="toggle-icon">▸</span>
-          <span>Architecture breakdown &amp; silicon proof</span>
-        </summary>
-        <div class="breakdown-content">
-          <div class="breakdown-item">
-            <div class="breakdown-label">The Bottleneck</div>
-            <div class="breakdown-text">Standard sequential generation preallocates max-context contiguous GPU memory for each request, causing severe internal fragmentation and frequent CUDA Out-Of-Memory errors under concurrent workloads.</div>
+      <!-- mini-infer -->
+      <article class="runtime-row">
+        <div class="runtime-rail">
+          <div class="runtime-title-row">
+            <h3 class="runtime-title-wrap"><a href="https://github.com/Prajwal7-2002/mini-infer" target="_blank" rel="noopener noreferrer" class="project-name">mini-infer</a></h3>
+            <span class="project-tag">v0.3.0 · PyPI</span>
           </div>
-          <div class="breakdown-item">
-            <div class="breakdown-label">The Mechanism</div>
-            <div class="breakdown-text">Virtual memory block manager mapping non-contiguous GPU physical slots to logical token positions with radix prefix hashing and vectorized paged-KV decode. Iteration-level continuous scheduling interleaves prompt prefill alongside active decode steps, paired with an OpenAI-compatible SSE server (tool calls, <code>/v1/completions</code> FIM) and workspace <code>mini-infer code</code> CLI.</div>
-          </div>
-          <div class="breakdown-item">
-            <div class="breakdown-label">Silicon Verification</div>
-            <div class="breakdown-text">Benchmarked against Qwen2.5-0.5B on RTX 3050 Laptop (24 requests/level): 26.4 tok/s aggregate at c=4 (3.1x single-user throughput) and 2.2x–7.0x prefix-cache TTFT speedup. On Qwen2.5-1.5B (int8 KV, 3,271.8 MB peak VRAM), OpenAI tool calling (3.802 s) and FIM autocomplete (1.067 s) passed, while autonomous multi-step repo bugfixes scored 0/3 at 1.5B scale.</div>
+          <button class="pip-chip" onclick="copyPip('pip install mini-infer', this)" title="Click to copy command">
+            <span>$ pip install mini-infer</span>
+            <span class="copy-label">copy</span>
+          </button>
+          <div class="project-links">
+            <a href="https://github.com/Prajwal7-2002/mini-infer" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://pypi.org/project/mini-infer/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
+            <a href="https://huggingface.co/spaces/prajwalpujari16/mini-infer" target="_blank" rel="noopener noreferrer">HF Space ↗</a>
+            <a href="https://prajwal7-2002.github.io/mini-infer/" target="_blank" rel="noopener noreferrer">Docs ↗</a>
           </div>
         </div>
-      </details>
-    </article>
+        <div class="runtime-body">
+          <p class="project-desc">
+            A continuous-batching inference engine built in pure PyTorch. Implements paged KV-cache memory allocation, radix prefix caching, iteration-level scheduling, speculative decoding, and an OpenAI-compatible HTTP server with tool calling and FIM completions.
+          </p>
+          <div class="project-stats">26.4 tok/s at c=4 on RTX 3050 (3.1x batch speedup) · 2.2x–7.0x prefix-cache TTFT</div>
+          <details>
+            <summary class="breakdown-toggle">
+              <span class="toggle-icon">▸</span>
+              <span>Architecture breakdown &amp; silicon proof</span>
+            </summary>
+            <div class="breakdown-content">
+              <div>
+                <div class="breakdown-label">The Bottleneck</div>
+                <div class="breakdown-text">Standard sequential generation preallocates max-context contiguous GPU memory for each request, causing severe internal fragmentation and frequent CUDA Out-Of-Memory errors under concurrent workloads.</div>
+              </div>
+              <div>
+                <div class="breakdown-label">The Mechanism</div>
+                <div class="breakdown-text">Virtual memory block manager mapping non-contiguous GPU physical slots to logical token positions with radix prefix hashing and vectorized paged-KV decode. Iteration-level continuous scheduling interleaves prompt prefill alongside active decode steps, paired with an OpenAI-compatible SSE server (tool calls, <code>/v1/completions</code> FIM) and workspace <code>mini-infer code</code> CLI.</div>
+              </div>
+              <div>
+                <div class="breakdown-label">Silicon Verification</div>
+                <div class="breakdown-text">Benchmarked against Qwen2.5-0.5B on RTX 3050 Laptop (24 requests/level): 26.4 tok/s aggregate at c=4 (3.1x single-user throughput) and 2.2x–7.0x prefix-cache TTFT speedup. On Qwen2.5-1.5B (int8 KV, 3,271.8 MB peak VRAM), OpenAI tool calling (3.802 s) and FIM autocomplete (1.067 s) passed, while autonomous multi-step repo bugfixes scored 0/3 at 1.5B scale.</div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
 
-    <!-- servebench -->
-    <article class="project">
-      <div class="project-header">
-        <a href="https://github.com/Prajwal7-2002/servebench" target="_blank" rel="noopener noreferrer" class="project-name">servebench</a>
-        <span class="project-tag">v1.1.7 · PyPI</span>
-      </div>
-      <p class="project-desc">
-        Load testing tool for local LLM servers (vLLM, Ollama, SGLang). Streams HTTP SSE tokens with microsecond timestamps to measure time-to-first-token (TTFT) and inter-token latency (ITL) under concurrent user traffic.
-      </p>
-
-      <div class="pip-row">
-        <button class="pip-chip" onclick="copyPip('pip install servebench', this)" title="Click to copy command">
-          <span>$ pip install servebench</span>
-          <span class="copy-label">copy</span>
-        </button>
-      </div>
-
-      <div class="project-stats">Tracks tail latency percentiles · CI on Windows, macOS and Linux</div>
-
-      <div class="project-links">
-        <a href="https://github.com/Prajwal7-2002/servebench" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://pypi.org/project/servebench/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
-      </div>
-
-      <details class="project-breakdown">
-        <summary class="breakdown-toggle">
-          <span class="toggle-icon">▸</span>
-          <span>Architecture breakdown &amp; silicon proof</span>
-        </summary>
-        <div class="breakdown-content">
-          <div class="breakdown-item">
-            <div class="breakdown-label">The Bottleneck</div>
-            <div class="breakdown-text">Generic HTTP load testers (e.g. ApacheBench, wrk) only record end-to-end response time, masking critical LLM streaming degradations like TTFT spikes, KV-cache queuing delays, and token jitter.</div>
+      <!-- servebench -->
+      <article class="runtime-row">
+        <div class="runtime-rail">
+          <div class="runtime-title-row">
+            <h3 class="runtime-title-wrap"><a href="https://github.com/Prajwal7-2002/servebench" target="_blank" rel="noopener noreferrer" class="project-name">servebench</a></h3>
+            <span class="project-tag">v1.1.7 · PyPI</span>
           </div>
-          <div class="breakdown-item">
-            <div class="breakdown-label">The Mechanism</div>
-            <div class="breakdown-text">High-throughput Server-Sent Events parser logging microsecond per-token arrival delta timestamps. Automates concurrency sweeps to map the latency knee where serving slots saturate.</div>
-          </div>
-          <div class="breakdown-item">
-            <div class="breakdown-label">Silicon Verification</div>
-            <div class="breakdown-text">Measured Ollama (qwen2.5:0.5b) on an RTX 3050 laptop: 189 → 403 tok/s from 1 to 4 users, with memory-bandwidth utilization falling from 44.8% to 23.8%, using the engine-reported model size.</div>
+          <button class="pip-chip" onclick="copyPip('pip install servebench', this)" title="Click to copy command">
+            <span>$ pip install servebench</span>
+            <span class="copy-label">copy</span>
+          </button>
+          <div class="project-links">
+            <a href="https://github.com/Prajwal7-2002/servebench" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://pypi.org/project/servebench/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
           </div>
         </div>
-      </details>
-    </article>
+        <div class="runtime-body">
+          <p class="project-desc">
+            Load testing tool for local LLM servers (vLLM, Ollama, SGLang). Streams HTTP SSE tokens with microsecond timestamps to measure time-to-first-token (TTFT) and inter-token latency (ITL) under concurrent user traffic.
+          </p>
+          <div class="project-stats">Tracks tail latency percentiles · CI on Windows, macOS and Linux</div>
+          <details>
+            <summary class="breakdown-toggle">
+              <span class="toggle-icon">▸</span>
+              <span>Architecture breakdown &amp; silicon proof</span>
+            </summary>
+            <div class="breakdown-content">
+              <div>
+                <div class="breakdown-label">The Bottleneck</div>
+                <div class="breakdown-text">Generic HTTP load testers (e.g. ApacheBench, wrk) only record end-to-end response time, masking critical LLM streaming degradations like TTFT spikes, KV-cache queuing delays, and token jitter.</div>
+              </div>
+              <div>
+                <div class="breakdown-label">The Mechanism</div>
+                <div class="breakdown-text">High-throughput Server-Sent Events parser logging microsecond per-token arrival delta timestamps. Automates concurrency sweeps to map the latency knee where serving slots saturate.</div>
+              </div>
+              <div>
+                <div class="breakdown-label">Silicon Verification</div>
+                <div class="breakdown-text">Measured Ollama (qwen2.5:0.5b) on an RTX 3050 laptop: 189 -> 403 tok/s from 1 to 4 users, with memory-bandwidth utilization falling from 44.8% to 23.8%, using the engine-reported model size.</div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
 
-    <!-- runsonmine -->
-    <article class="project">
-      <div class="project-header">
-        <a href="https://github.com/Prajwal7-2002/runsonmine" target="_blank" rel="noopener noreferrer" class="project-name">runsonmine</a>
-        <span class="project-tag">Apache-2.0 · CC BY 4.0 data</span>
-      </div>
-      <p class="project-desc">
-        Open registry of measured local LLM inference speeds (not datasheet estimates) collected from laptops, desktops, and cloud GPUs with <code>servebench submit</code>. Checks every submitted JSON against physical memory-bandwidth bounds in CI.
-      </p>
-
-      <div class="pip-row">
-        <button class="pip-chip" onclick="copyPip('uvx servebench@latest submit --model qwen2.5:0.5b', this)" title="Click to copy command">
-          <span>$ uvx servebench@latest submit --model qwen2.5:0.5b</span>
-          <span class="copy-label">copy</span>
-        </button>
-      </div>
-
-      <div class="project-stats">8 validated files (24 concurrency rows) across 2 GPUs · M3/M4 accuracy tracking</div>
-
-      <div class="project-links">
-        <a href="https://github.com/Prajwal7-2002/runsonmine" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://prajwal7-2002.github.io/runsonmine/" target="_blank" rel="noopener noreferrer">Live Site ↗</a>
-        <a href="https://huggingface.co/datasets/prajwalpujari16/consumer-silicon-benchmarks" target="_blank" rel="noopener noreferrer">HF Dataset ↗</a>
-        <a href="https://huggingface.co/spaces/prajwalpujari16/runsonmine" target="_blank" rel="noopener noreferrer">Hugging Face Space ↗</a>
-      </div>
-
-      <details class="project-breakdown">
-        <summary class="breakdown-toggle">
-          <span class="toggle-icon">▸</span>
-          <span>Architecture breakdown &amp; silicon proof</span>
-        </summary>
-        <div class="breakdown-content">
-          <div class="breakdown-item">
-            <div class="breakdown-label">The Bottleneck</div>
-            <div class="breakdown-text">"Can I run this model?" calculators estimate speeds from published GPU bandwidth, missing serving runtime overhead, quantization formats, battery/power throttling, and real laptop memory clocks.</div>
+      <!-- runsonmine -->
+      <article class="runtime-row">
+        <div class="runtime-rail">
+          <div class="runtime-title-row">
+            <h3 class="runtime-title-wrap"><a href="https://github.com/Prajwal7-2002/runsonmine" target="_blank" rel="noopener noreferrer" class="project-name">runsonmine</a></h3>
+            <span class="project-tag">Apache-2.0 · CC BY 4.0 data</span>
           </div>
-          <div class="breakdown-item">
-            <div class="breakdown-label">The Mechanism</div>
-            <div class="breakdown-text"><code>servebench submit</code> runs a fixed 1, 2, and 4 concurrent user workload with AC/battery, clock, and power telemetry while stripping hostnames, IPs, and prompts (with a GitHub issue JSON template fallback). CI validates every PR against memory-bandwidth bounds before publishing static leaderboard, M3 "Will it run?" (using <code>infersize</code> fallback), and M4 prediction-accuracy pages.</div>
-          </div>
-          <div class="breakdown-item">
-            <div class="breakdown-label">Silicon Verification</div>
-            <div class="breakdown-text">8 validated result files (24 concurrency rows across RTX 3050 Laptop and Dual Tesla T4). On an RTX 3050 laptop (Ollama 0.35.1, qwen2.5:0.5b Q4_K_M), single-user decode measured 164 tok/s vs a 444 tok/s roofline ceiling; across all n=8 rows, <code>infersize</code> median prediction error is 76.9%. 26/26 tests pass in CI.</div>
+          <button class="pip-chip" onclick="copyPip('uvx servebench@latest submit --model qwen2.5:0.5b', this)" title="Click to copy command">
+            <span>$ uvx servebench@latest submit --model qwen2.5:0.5b</span>
+            <span class="copy-label">copy</span>
+          </button>
+          <div class="project-links">
+            <a href="https://github.com/Prajwal7-2002/runsonmine" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://prajwal7-2002.github.io/runsonmine/" target="_blank" rel="noopener noreferrer">Live Site ↗</a>
+            <a href="https://huggingface.co/datasets/prajwalpujari16/consumer-silicon-benchmarks" target="_blank" rel="noopener noreferrer">HF Dataset ↗</a>
+            <a href="https://huggingface.co/spaces/prajwalpujari16/runsonmine" target="_blank" rel="noopener noreferrer">HF Space ↗</a>
           </div>
         </div>
-      </details>
-    </article>
+        <div class="runtime-body">
+          <p class="project-desc">
+            Open registry of measured local LLM inference speeds (not datasheet estimates) collected from laptops, desktops, and cloud GPUs with <code>servebench submit</code>. Checks every submitted JSON against physical memory-bandwidth bounds in CI.
+          </p>
+          <div class="project-stats">8 validated files (24 concurrency rows) across 2 GPUs · M3/M4 accuracy tracking</div>
+          <details>
+            <summary class="breakdown-toggle">
+              <span class="toggle-icon">▸</span>
+              <span>Architecture breakdown &amp; silicon proof</span>
+            </summary>
+            <div class="breakdown-content">
+              <div>
+                <div class="breakdown-label">The Bottleneck</div>
+                <div class="breakdown-text">"Can I run this model?" calculators estimate speeds from published GPU bandwidth, missing serving runtime overhead, quantization formats, battery/power throttling, and real laptop memory clocks.</div>
+              </div>
+              <div>
+                <div class="breakdown-label">The Mechanism</div>
+                <div class="breakdown-text"><code>servebench submit</code> runs a fixed 1, 2, and 4 concurrent user workload with AC/battery, clock, and power telemetry while stripping hostnames, IPs, and prompts (with a GitHub issue JSON template fallback). CI validates every PR against memory-bandwidth bounds before publishing static leaderboard, M3 "Will it run?" (using <code>infersize</code> fallback), and M4 prediction-accuracy pages.</div>
+              </div>
+              <div>
+                <div class="breakdown-label">Silicon Verification</div>
+                <div class="breakdown-text">8 validated result files (24 concurrency rows across RTX 3050 Laptop and Dual Tesla T4). On an RTX 3050 laptop (Ollama 0.35.1, qwen2.5:0.5b Q4_K_M), single-user decode measured 164 tok/s vs a 444 tok/s roofline ceiling; across all n=8 rows, <code>infersize</code> median prediction error is 76.9%. 26/26 tests pass in CI.</div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
 
-    <!-- infersize -->
-    <article class="project">
-      <div class="project-header">
-        <a href="https://github.com/Prajwal7-2002/infersize" target="_blank" rel="noopener noreferrer" class="project-name">infersize</a>
-        <span class="project-tag">v0.3.3 · PyPI</span>
-      </div>
-      <p class="project-desc">
-        Pre-flight VRAM capacity planner, GGUF footprint sizer, and roofline decode estimator for LLM serving. Computes analytical bandwidth ceilings and memory footprints across FP16, INT8, INT4, BitNet 1.58b, and GGUF formats on CPU without a GPU.
-      </p>
-
-      <div class="pip-row">
-        <button class="pip-chip" onclick="copyPip('pip install infersize', this)" title="Click to copy command">
-          <span>$ pip install infersize</span>
-          <span class="copy-label">copy</span>
-        </button>
-      </div>
-
-      <div class="project-stats">No GPU needed · leave-one-out error under 15% on 3 RTX 3050 Ollama models</div>
-
-      <div class="project-links">
-        <a href="https://github.com/Prajwal7-2002/infersize" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://pypi.org/project/infersize/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
-        <a href="https://huggingface.co/spaces/prajwalpujari16/infersize" target="_blank" rel="noopener noreferrer">Hugging Face Space ↗</a>
-        <a href="https://prajwal7-2002.github.io/infersize/" target="_blank" rel="noopener noreferrer">Docs ↗</a>
-      </div>
-
-      <details class="project-breakdown">
-        <summary class="breakdown-toggle">
-          <span class="toggle-icon">▸</span>
-          <span>Architecture breakdown &amp; silicon proof</span>
-        </summary>
-        <div class="breakdown-content">
-          <div class="breakdown-item">
-            <div class="breakdown-label">The Bottleneck</div>
-            <div class="breakdown-text">Trial-and-error model sizing requires downloading multi-gigabyte weights only to hit out-of-memory errors, while naive calculators ignore GGUF block scales, GQA KV-cache sizing, and MoE active parameters.</div>
+      <!-- infersize -->
+      <article class="runtime-row">
+        <div class="runtime-rail">
+          <div class="runtime-title-row">
+            <h3 class="runtime-title-wrap"><a href="https://github.com/Prajwal7-2002/infersize" target="_blank" rel="noopener noreferrer" class="project-name">infersize</a></h3>
+            <span class="project-tag">v0.3.3 · PyPI</span>
           </div>
-          <div class="breakdown-item">
-            <div class="breakdown-label">The Mechanism</div>
-            <div class="breakdown-text">Derives exact parameter and KV-cache byte footprints across tensor parallelism and sequence lengths, supports explicit <code>--bandwidth</code>, <code>--overhead-ms</code>, and <code>--rate</code> flags without hardcoded pricing guesses, and resolves Hugging Face Hub <code>config.json</code> files via standard-library HTTP.</div>
-          </div>
-          <div class="breakdown-item">
-            <div class="breakdown-label">Silicon Verification</div>
-            <div class="breakdown-text">Checked against measured Ollama 0.35.1 decode speeds on an RTX 3050 laptop (Qwen2.5 0.5B/1.5B/3B Q4_K_M): the default bandwidth ceiling never falls below measured speeds, and the calibrated overhead model stays within 15% leave-one-out error. 60/60 tests pass in CI.</div>
+          <button class="pip-chip" onclick="copyPip('pip install infersize', this)" title="Click to copy command">
+            <span>$ pip install infersize</span>
+            <span class="copy-label">copy</span>
+          </button>
+          <div class="project-links">
+            <a href="https://github.com/Prajwal7-2002/infersize" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://pypi.org/project/infersize/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
+            <a href="https://huggingface.co/spaces/prajwalpujari16/infersize" target="_blank" rel="noopener noreferrer">HF Space ↗</a>
+            <a href="https://prajwal7-2002.github.io/infersize/" target="_blank" rel="noopener noreferrer">Docs ↗</a>
           </div>
         </div>
-      </details>
-    </article>
+        <div class="runtime-body">
+          <p class="project-desc">
+            Pre-flight VRAM capacity planner, GGUF footprint sizer, and roofline decode estimator for LLM serving. Computes analytical bandwidth ceilings and memory footprints across FP16, INT8, INT4, BitNet 1.58b, and GGUF formats on CPU without a GPU.
+          </p>
+          <div class="project-stats">No GPU needed · leave-one-out error under 15% on 3 RTX 3050 Ollama models</div>
+          <details>
+            <summary class="breakdown-toggle">
+              <span class="toggle-icon">▸</span>
+              <span>Architecture breakdown &amp; silicon proof</span>
+            </summary>
+            <div class="breakdown-content">
+              <div>
+                <div class="breakdown-label">The Bottleneck</div>
+                <div class="breakdown-text">Trial-and-error model sizing requires downloading multi-gigabyte weights only to hit out-of-memory errors, while naive calculators ignore GGUF block scales, GQA KV-cache sizing, and MoE active parameters.</div>
+              </div>
+              <div>
+                <div class="breakdown-label">The Mechanism</div>
+                <div class="breakdown-text">Derives exact parameter and KV-cache byte footprints across tensor parallelism and sequence lengths, supports explicit <code>--bandwidth</code>, <code>--overhead-ms</code>, and <code>--rate</code> flags without hardcoded pricing guesses, and resolves Hugging Face Hub <code>config.json</code> files via standard-library HTTP.</div>
+              </div>
+              <div>
+                <div class="breakdown-label">Silicon Verification</div>
+                <div class="breakdown-text">Checked against measured Ollama 0.35.1 decode speeds on an RTX 3050 laptop (Qwen2.5 0.5B/1.5B/3B Q4_K_M): the default bandwidth ceiling never falls below measured speeds, and the calibrated overhead model stays within 15% leave-one-out error. 60/60 tests pass in CI.</div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
 
-    <!-- sched-sim -->
-    <article class="project">
-      <div class="project-header">
-        <a href="https://github.com/Prajwal7-2002/sched-sim" target="_blank" rel="noopener noreferrer" class="project-name">sched-sim</a>
-        <span class="project-tag">v0.2.3 · PyPI</span>
-      </div>
-      <p class="project-desc">
-        A CPU-based discrete-event simulator for benchmarking LLM scheduler policies (chunked prefill, prefix caching, prefill-decode disaggregation) without renting GPU clusters. Evaluated on held-out Ollama and mini-infer runs (TPOT within ±12% in 7 of 11 rows; TTFT still diverges on larger models).
-      </p>
-
-      <div class="pip-row">
-        <button class="pip-chip" onclick="copyPip('pip install sched-sim', this)" title="Click to copy command">
-          <span>$ pip install sched-sim</span>
-          <span class="copy-label">copy</span>
-        </button>
-      </div>
-
-      <div class="project-stats">Simulates 6 scheduler policies · exports Perfetto execution traces</div>
-
-      <div class="project-links">
-        <a href="https://github.com/Prajwal7-2002/sched-sim" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://pypi.org/project/sched-sim/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
-        <a href="https://huggingface.co/spaces/prajwalpujari16/sched-sim" target="_blank" rel="noopener noreferrer">Hugging Face Space ↗</a>
-      </div>
-
-      <details class="project-breakdown">
-        <summary class="breakdown-toggle">
-          <span class="toggle-icon">▸</span>
-          <span>Architecture breakdown &amp; silicon proof</span>
-        </summary>
-        <div class="breakdown-content">
-          <div class="breakdown-item">
-            <div class="breakdown-label">The Bottleneck</div>
-            <div class="breakdown-text">Evaluating serving scheduling algorithms (Sarathi, Radix Attention, Disaggregation) typically requires provisioning multi-node GPU clusters, making rapid policy iteration slow and expensive.</div>
+      <!-- sched-sim -->
+      <article class="runtime-row">
+        <div class="runtime-rail">
+          <div class="runtime-title-row">
+            <h3 class="runtime-title-wrap"><a href="https://github.com/Prajwal7-2002/sched-sim" target="_blank" rel="noopener noreferrer" class="project-name">sched-sim</a></h3>
+            <span class="project-tag">v0.2.3 · PyPI</span>
           </div>
-          <div class="breakdown-item">
-            <div class="breakdown-label">The Mechanism</div>
-            <div class="breakdown-text">Analytical roofline model driven by memory bus bandwidth and FLOP limits. Simulates chained Radix hash trees and chunked iterations on CPU in seconds, exporting JSON trace dumps viewable on ui.perfetto.dev.</div>
-          </div>
-          <div class="breakdown-item">
-            <div class="breakdown-label">Silicon Verification</div>
-            <div class="breakdown-text">On held-out real runs (RTX 3050 laptop), simulated time-per-output-token (TPOT) was within ±12% in 7 of 11 rows (6/7 Ollama, 1/4 mini-infer); time-to-first-token predictions remain off for larger models.</div>
+          <button class="pip-chip" onclick="copyPip('pip install sched-sim', this)" title="Click to copy command">
+            <span>$ pip install sched-sim</span>
+            <span class="copy-label">copy</span>
+          </button>
+          <div class="project-links">
+            <a href="https://github.com/Prajwal7-2002/sched-sim" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://pypi.org/project/sched-sim/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
+            <a href="https://huggingface.co/spaces/prajwalpujari16/sched-sim" target="_blank" rel="noopener noreferrer">HF Space ↗</a>
           </div>
         </div>
-      </details>
-    </article>
+        <div class="runtime-body">
+          <p class="project-desc">
+            A CPU-based discrete-event simulator for benchmarking LLM scheduler policies (chunked prefill, prefix caching, prefill-decode disaggregation) without renting GPU clusters. Evaluated on held-out Ollama and mini-infer runs (TPOT within ±12% in 7 of 11 rows; TTFT still diverges on larger models).
+          </p>
+          <div class="project-stats">Simulates 6 scheduler policies · exports Perfetto execution traces</div>
+          <details>
+            <summary class="breakdown-toggle">
+              <span class="toggle-icon">▸</span>
+              <span>Architecture breakdown &amp; silicon proof</span>
+            </summary>
+            <div class="breakdown-content">
+              <div>
+                <div class="breakdown-label">The Bottleneck</div>
+                <div class="breakdown-text">Evaluating serving scheduling algorithms (Sarathi, Radix Attention, Disaggregation) typically requires provisioning multi-node GPU clusters, making rapid policy iteration slow and expensive.</div>
+              </div>
+              <div>
+                <div class="breakdown-label">The Mechanism</div>
+                <div class="breakdown-text">Analytical roofline model driven by memory bus bandwidth and FLOP limits. Simulates chained Radix hash trees and chunked iterations on CPU in seconds, exporting JSON trace dumps viewable on ui.perfetto.dev.</div>
+              </div>
+              <div>
+                <div class="breakdown-label">Silicon Verification</div>
+                <div class="breakdown-text">On held-out real runs (RTX 3050 laptop), simulated time-per-output-token (TPOT) was within ±12% in 7 of 11 rows (6/7 Ollama, 1/4 mini-infer); time-to-first-token predictions remain off for larger models.</div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
 
-    <!-- quantbench -->
-    <article class="project">
-      <div class="project-header">
-        <a href="https://github.com/Prajwal7-2002/quantbench" target="_blank" rel="noopener noreferrer" class="project-name">quantbench</a>
-        <span class="project-tag">v0.1.2 · PyPI</span>
-      </div>
-      <p class="project-desc">
-        Quantization experiments and benchmarks in PyTorch. Includes INT4 bit-packing into uint8 tensors, BitNet 1.58b ternary packing, Ampere 2:4 structured sparsity masks, and GPTQ second-order Hessian calibration.
-      </p>
-
-      <div class="pip-row">
-        <button class="pip-chip" onclick="copyPip('pip install quantbench-engine', this)" title="Click to copy command">
-          <span>$ pip install quantbench-engine</span>
-          <span class="copy-label">copy</span>
-        </button>
-      </div>
-
-      <div class="project-stats">INT4: 2.11x smaller model on Qwen2.5-0.5B (+30% perplexity, measured)</div>
-
-      <div class="project-links">
-        <a href="https://github.com/Prajwal7-2002/quantbench" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://pypi.org/project/quantbench-engine/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
-      </div>
-
-      <details class="project-breakdown">
-        <summary class="breakdown-toggle">
-          <span class="toggle-icon">▸</span>
-          <span>Architecture breakdown &amp; silicon proof</span>
-        </summary>
-        <div class="breakdown-content">
-          <div class="breakdown-item">
-            <div class="breakdown-label">The Bottleneck</div>
-            <div class="breakdown-text">Naively applying sub-byte quantization (INT4/ternary) creates accuracy degradation and dequantization overhead unless weights are packed aligned to hardware registers and calibrated against Hessian matrices.</div>
+      <!-- quantbench -->
+      <article class="runtime-row">
+        <div class="runtime-rail">
+          <div class="runtime-title-row">
+            <h3 class="runtime-title-wrap"><a href="https://github.com/Prajwal7-2002/quantbench" target="_blank" rel="noopener noreferrer" class="project-name">quantbench</a></h3>
+            <span class="project-tag">v0.1.2 · PyPI</span>
           </div>
-          <div class="breakdown-item">
-            <div class="breakdown-label">The Mechanism</div>
-            <div class="breakdown-text">Vectorized 2x INT4 nibble packing into uint8, 2:4 Ampere sparsity index condensation, and block-wise Cholesky Hessian damping updates with drop-in PyTorch QuantLinear layers.</div>
-          </div>
-          <div class="breakdown-item">
-            <div class="breakdown-label">Silicon Verification</div>
-            <div class="breakdown-text">Measured on Qwen2.5-0.5B (RTX 3050): INT8 1.56x smaller with +0.4% perplexity; INT4 G=128 2.11x smaller with +30% perplexity. Decoding is slower than BF16 in the reference runtime, which unpacks weights every pass. Full results in the public HF dataset.</div>
+          <button class="pip-chip" onclick="copyPip('pip install quantbench-engine', this)" title="Click to copy command">
+            <span>$ pip install quantbench-engine</span>
+            <span class="copy-label">copy</span>
+          </button>
+          <div class="project-links">
+            <a href="https://github.com/Prajwal7-2002/quantbench" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://pypi.org/project/quantbench-engine/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
           </div>
         </div>
-      </details>
-    </article>
+        <div class="runtime-body">
+          <p class="project-desc">
+            Quantization experiments and benchmarks in PyTorch. Includes INT4 bit-packing into uint8 tensors, BitNet 1.58b ternary packing, Ampere 2:4 structured sparsity masks, and GPTQ second-order Hessian calibration.
+          </p>
+          <div class="project-stats">INT4: 2.11x smaller model on Qwen2.5-0.5B (+30% perplexity, measured)</div>
+          <details>
+            <summary class="breakdown-toggle">
+              <span class="toggle-icon">▸</span>
+              <span>Architecture breakdown &amp; silicon proof</span>
+            </summary>
+            <div class="breakdown-content">
+              <div>
+                <div class="breakdown-label">The Bottleneck</div>
+                <div class="breakdown-text">Naively applying sub-byte quantization (INT4/ternary) creates accuracy degradation and dequantization overhead unless weights are packed aligned to hardware registers and calibrated against Hessian matrices.</div>
+              </div>
+              <div>
+                <div class="breakdown-label">The Mechanism</div>
+                <div class="breakdown-text">Vectorized 2x INT4 nibble packing into uint8, 2:4 Ampere sparsity index condensation, and block-wise Cholesky Hessian damping updates with drop-in PyTorch QuantLinear layers.</div>
+              </div>
+              <div>
+                <div class="breakdown-label">Silicon Verification</div>
+                <div class="breakdown-text">Measured on Qwen2.5-0.5B (RTX 3050): INT8 1.56x smaller with +0.4% perplexity; INT4 G=128 2.11x smaller with +30% perplexity. Decoding is slower than BF16 in the reference runtime, which unpacks weights every pass. Full results in the public HF dataset.</div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+    </div>
   </section>
 
   <!-- SECTION 03: UPSTREAM CONTRIBUTIONS -->
-  <section class="section-card" id="upstream">
-    <div class="card-tag">03 // UPSTREAM CODE</div>
-    <div class="card-header-row">
-      <h2 class="card-section-title">Upstream Contributions</h2>
-      <span class="card-section-meta">8 merged PRs · 3 repos</span>
+  <section class="section-block" id="upstream">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">03 //</span>
+        <h2 class="section-title">Upstream Contributions</h2>
+      </div>
+      <span class="section-meta">8 merged PRs · 3 repos</span>
     </div>
-    <p style="color: var(--text-muted); font-size: 0.93rem; margin-bottom: 12px;">
+    <p style="color: var(--text-muted); font-size: 0.94rem; margin-top: 10px;">
       Merged pull requests across open-source LLM quantization engines, unified SDK adapters, and serving simulators:
     </p>
 
@@ -1046,171 +1285,244 @@
       <table class="pr-table">
         <thead>
           <tr>
-            <th style="width: 75px;">PR</th>
+            <th style="width: 74px;">PR</th>
             <th>Patch Description &amp; Modules</th>
-            <th style="width: 85px; text-align: right;">Status</th>
+            <th style="width: 84px; text-align: right;">Status</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><a href="https://github.com/casys-kaist/llmservingsim/pull/92" target="_blank" rel="noopener noreferrer" class="pr-id">#92</a></td>
             <td>
-              Snapshot per-batch computed token counts in <code>Scheduler._build_batch()</code> for <code>Scheduler.add_done()</code> with speculative rollback, preventing premature TTFT recording and KV release under <code>pp_size &gt; 1</code> chunked prefill (<a href="https://github.com/casys-kaist/llmservingsim/issues/91" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none;">#91</a>)
-              <span class="pr-file">casys-kaist/llmservingsim · serving/core/scheduler.py, request.py · <a href="https://github.com/casys-kaist/llmservingsim/pull/92" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
+              Snapshot per-batch computed token counts in <code>Scheduler._build_batch()</code> for <code>Scheduler.add_done()</code> with speculative rollback, preventing premature TTFT recording and KV release under <code>pp_size &gt; 1</code> chunked prefill (<a href="https://github.com/casys-kaist/llmservingsim/issues/91" target="_blank" rel="noopener noreferrer" class="pr-inline-link">#91</a>)
+              <span class="pr-file">casys-kaist/llmservingsim · serving/core/scheduler.py, request.py · <a href="https://github.com/casys-kaist/llmservingsim/pull/92" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
             </td>
-            <td style="text-align: right;"><span class="badge-merged">Merged ✓</span></td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
           </tr>
           <tr>
             <td><a href="https://github.com/mozilla-ai/any-llm/pull/1650" target="_blank" rel="noopener noreferrer" class="pr-id">#1650</a></td>
             <td>
-              Replaced <code>@abstractmethod</code> completion and embedding converter stubs on <code>AnyLLM</code> with non-abstract <code>NotImplementedError</code> defaults across capability-restricted providers (<a href="https://github.com/mozilla-ai/any-llm/issues/1486" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none;">#1486</a>)
-              <span class="pr-file">mozilla-ai/any-llm · src/any_llm/any_llm.py, providers/typesafe, voyage · <a href="https://github.com/mozilla-ai/any-llm/pull/1650" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
+              Replaced <code>@abstractmethod</code> completion and embedding converter stubs on <code>AnyLLM</code> with non-abstract <code>NotImplementedError</code> defaults across capability-restricted providers (<a href="https://github.com/mozilla-ai/any-llm/issues/1486" target="_blank" rel="noopener noreferrer" class="pr-inline-link">#1486</a>)
+              <span class="pr-file">mozilla-ai/any-llm · src/any_llm/any_llm.py, providers/typesafe, voyage · <a href="https://github.com/mozilla-ai/any-llm/pull/1650" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
             </td>
-            <td style="text-align: right;"><span class="badge-merged">Merged ✓</span></td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
           </tr>
           <tr>
             <td><a href="https://github.com/ModelCloud/GPTQModel/pull/5175" target="_blank" rel="noopener noreferrer" class="pr-id">#5175</a></td>
             <td>
-              Bounded token-row activation capture to the sampling budget and added a streaming reservoir for AWQ and ParoQuant calibration (<a href="https://github.com/ModelCloud/GPTQModel/issues/5137" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none;">#5137</a>)
-              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/looper/awq_processor.py, paro_processor.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/5175" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
+              Bounded token-row activation capture to the sampling budget and added a streaming reservoir for AWQ and ParoQuant calibration (<a href="https://github.com/ModelCloud/GPTQModel/issues/5137" target="_blank" rel="noopener noreferrer" class="pr-inline-link">#5137</a>)
+              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/looper/awq_processor.py, paro_processor.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/5175" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
             </td>
-            <td style="text-align: right;"><span class="badge-merged">Merged ✓</span></td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
           </tr>
           <tr>
             <td><a href="https://github.com/ModelCloud/GPTQModel/pull/4399" target="_blank" rel="noopener noreferrer" class="pr-id">#4399</a></td>
             <td>
-              Omitted forced <code>offload_state_dict</code> and <code>offload_buffers</code> during checkpoint loading to prevent unintended <code>TMPDIR</code> disk copies (<a href="https://github.com/ModelCloud/GPTQModel/issues/4385" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none;">#4385</a>)
-              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/models/loader.py, gptqmodel/utils/bitblas.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4399" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
+              Omitted forced <code>offload_state_dict</code> and <code>offload_buffers</code> during checkpoint loading to prevent unintended <code>TMPDIR</code> disk copies (<a href="https://github.com/ModelCloud/GPTQModel/issues/4385" target="_blank" rel="noopener noreferrer" class="pr-inline-link">#4385</a>)
+              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/models/loader.py, gptqmodel/utils/bitblas.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4399" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
             </td>
-            <td style="text-align: right;"><span class="badge-merged">Merged ✓</span></td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
           </tr>
           <tr>
             <td><a href="https://github.com/ModelCloud/GPTQModel/pull/4145" target="_blank" rel="noopener noreferrer" class="pr-id">#4145</a></td>
             <td>
               Passed residual, alibi, and mask tensors during Bloom AWQ module forward replay and rejected unsafe norm folds
-              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/models/bloom.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4145" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
+              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/models/bloom.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4145" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
             </td>
-            <td style="text-align: right;"><span class="badge-merged">Merged ✓</span></td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
           </tr>
           <tr>
             <td><a href="https://github.com/ModelCloud/GPTQModel/pull/4142" target="_blank" rel="noopener noreferrer" class="pr-id">#4142</a></td>
             <td>
               Scoped deterministic PyTorch algorithms in GPU weighted k-means (VPTQ)
-              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/quantization/vptq/kmeans.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4142" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
+              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/quantization/vptq/kmeans.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4142" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
             </td>
-            <td style="text-align: right;"><span class="badge-merged">Merged ✓</span></td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
           </tr>
           <tr>
             <td><a href="https://github.com/ModelCloud/GPTQModel/pull/4096" target="_blank" rel="noopener noreferrer" class="pr-id">#4096</a></td>
             <td>
               Repaired <code>hf_repack_layer</code> and <code>hf_pack_layer</code> GPTQ v1 qzero bit-packing alignment
-              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/models/auto.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4096" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
+              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/models/auto.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4096" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
             </td>
-            <td style="text-align: right;"><span class="badge-merged">Merged ✓</span></td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
           </tr>
           <tr>
             <td><a href="https://github.com/ModelCloud/GPTQModel/pull/4029" target="_blank" rel="noopener noreferrer" class="pr-id">#4029</a></td>
             <td>
               Standardized multi-EOS stop lists, tokenizer unpacking, and OpenAI/vLLM request parsing
-              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/adapter.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4029" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
+              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/adapter.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4029" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
             </td>
-            <td style="text-align: right;"><span class="badge-merged">Merged ✓</span></td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
           </tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- SECTION 04: WORKBENCH PULSE -->
-  <section class="section-card" id="workbench">
-    <div class="card-tag">04 // ACTIVE WORKBENCH</div>
-    <div class="card-header-row">
-      <h2 class="card-section-title">Currently Exploring</h2>
-      <span class="card-section-meta">Q4 2026 Pulse</span>
+  <!-- SECTIONS 04 & 05: BOTTOM EDITORIAL + DARK INK CALLOUT -->
+  <section class="bottom-split">
+    <div class="workbench-box" id="workbench">
+      <div>
+        <div class="monograph-kicker">04 // ACTIVE WORKBENCH · Q4 2026</div>
+        <h2 class="section-title">Currently Exploring</h2>
+        <div class="workbench-status">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>SYSTEMS LAB NOTES</span>
+        </div>
+        <p class="workbench-text">
+          Currently experimenting with FP8 KV-cache quantization kernels in CUDA, integrating speculative decoding verification passes with FlashInfer kernels, and profiling memory bandwidth saturation on Ampere and Ada consumer architectures.
+        </p>
+      </div>
     </div>
 
-    <div class="workbench-status">
-      <span class="pulse-dot"></span>
-      <span>ACTIVE FOCUS · SYSTEMS LAB</span>
-    </div>
-    <p class="workbench-text">
-      Currently experimenting with FP8 KV-cache quantization kernels in CUDA, integrating speculative decoding verification passes with FlashInfer kernels, and profiling memory bandwidth saturation on Ampere and Ada consumer architectures.
-    </p>
-  </section>
-
-  <!-- SECTION 05: CONSULTING & AUDIT -->
-  <section class="section-card" id="consulting">
-    <div class="card-tag">05 // TECHNICAL ENGAGEMENTS</div>
-    <div class="card-header-row">
-      <h2 class="card-section-title">Inference Latency &amp; Cost Audit</h2>
-      <span class="card-section-meta">Fixed-scope sprint</span>
-    </div>
-    <p class="audit-desc">
-      If your team is running open-weight models in production (vLLM, SGLang, Ollama) and dealing with high cloud bills, memory errors, or slow response times, I can help. Over 5 days, I profile your serving setup, find the bottlenecks (KV-cache sizing, batching settings, GPU utilization), and give you exact configuration and code fixes.
-    </p>
-    <div class="audit-meta">
-      <span class="audit-price-tag">5-day targeted sprint · Guaranteed performance impact</span>
-      <a href="/audit.html" class="audit-link">Read Service Brief ↗</a>
+    <div class="audit-ink-panel" id="consulting">
+      <div class="audit-ink-kicker">05 // TECHNICAL ENGAGEMENTS</div>
+      <h2 class="audit-ink-title">Inference Latency &amp; Cost Audit</h2>
+      <p class="audit-ink-desc">
+        If your team is running open-weight models in production (vLLM, SGLang, Ollama) and dealing with high cloud bills, memory errors, or slow response times, I can help. Over 5 days, I profile your serving setup, find the bottlenecks (KV-cache sizing, batching settings, GPU utilization), and give you exact configuration and code fixes.
+      </p>
+      <div class="audit-ink-meta">
+        <span>5-day targeted sprint</span>
+        <a href="/audit.html" class="audit-cta-btn">Read Service Brief ↗</a>
+      </div>
     </div>
   </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div>Prajwal Pujari &copy; 2026 · Karnataka, India</div>
-    <div>
-      <a href="mailto:prajwalpujari16@gmail.com">prajwalpujari16@gmail.com</a>
-    </div>
-  </footer>
 
 </main>
 
+<!-- FOOTER -->
+<footer class="footer">
+  <div>Prajwal Pujari &copy; 2026 · Karnataka, India</div>
+  <div>
+    <a href="mailto:prajwalpujari16@gmail.com">prajwalpujari16@gmail.com</a>
+  </div>
+</footer>
+
 <script>
-  // COPY PIP COMMAND WITH TACTILE FEEDBACK
+  var SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  var MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+  var TERM_VIEWS = {
+    streamspec: {
+      cmd: "pip install streamspec && streamspec demo",
+      rows: [
+        ["target / draft", "Qwen2.5-1.5B + 0.5B", "normal"],
+        ["weight sweeps", "13 vs 24 (1.85x fewer)", "ok"],
+        ["prefetch overlap", "93.9% DMA hidden", "ok"],
+        ["70B-class run", "target on 8-16 GB (unmeasured)", "warn"]
+      ],
+      foot: "Measured on NVIDIA RTX 3050 6GB Laptop GPU · 10/10 CI"
+    },
+    mini: {
+      cmd: "pip install mini-infer && mini-infer info",
+      rows: [
+        ["release / PyPI", "v0.3.0", "normal"],
+        ["c=4 throughput", "26.4 tok/s (3.1x vs c=1)", "ok"],
+        ["prefix-cache TTFT", "2.2x to 7.0x speedup", "ok"],
+        ["1.5B coding eval", "tool/FIM pass · 0/3 agent fix", "warn"]
+      ],
+      foot: "Pure PyTorch PagedAttention + OpenAI SSE · no C++ build"
+    },
+    bench: {
+      cmd: "pip install servebench infersize",
+      rows: [
+        ["servebench v1.1.7", "189 -> 403 tok/s (Ollama 0.5b)", "ok"],
+        ["runsonmine", "8 JSON files (24 rows, 2 GPUs)", "normal"],
+        ["infersize v0.3.3", "LOO err < 15% (3 Ollama models)", "ok"],
+        ["sched-sim v0.2.3", "TPOT +-12% in 7/11 held-out rows", "warn"]
+      ],
+      foot: "Every claim anchored to checked result files"
+    },
+    testbed: {
+      cmd: "nvidia-smi --query-hardware",
+      rows: [
+        ["gpu", "RTX 3050 Laptop (6 GB VRAM)", "normal"],
+        ["envelope", "70W TGP · PCIe 4.0 x4", "normal"],
+        ["cuda / torch", "CUDA 12.4 · PyTorch 2.5", "ok"],
+        ["upstream merged", "8 PRs across 3 external repos", "ok"]
+      ],
+      foot: "Profiled on constrained single-card laptop silicon"
+    }
+  };
+
+  var currentTermKey = "streamspec";
+
+  function selectTerm(key) {
+    currentTermKey = key;
+    var tabs = document.querySelectorAll(".term-tab");
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].classList.toggle("active", tabs[i].getAttribute("data-term") === key);
+    }
+    var view = TERM_VIEWS[key];
+    var body = document.getElementById("term-body");
+    var html = '<div class="term-cmd"><span class="term-prompt">$</span>' + view.cmd + '</div>';
+    for (var j = 0; j < view.rows.length; j++) {
+      var r = view.rows[j];
+      var cls = r[2] === "ok" ? "term-val term-val-ok" : (r[2] === "warn" ? "term-val term-val-warn" : "term-val");
+      html += '<div class="term-line"><span class="term-key">' + r[0] + '</span><span class="' + cls + '">' + r[1] + '</span></div>';
+    }
+    html += '<div class="term-foot">' + view.foot + '</div>';
+    body.innerHTML = html;
+  }
+
+  function copyTermCmd() {
+    if (!navigator.clipboard) return;
+    var btn = document.getElementById("term-copy-btn");
+    navigator.clipboard.writeText(TERM_VIEWS[currentTermKey].cmd).then(function() {
+      btn.classList.add("copied");
+      btn.textContent = "copied";
+      setTimeout(function() {
+        btn.classList.remove("copied");
+        btn.textContent = "copy";
+      }, 1500);
+    });
+  }
+
   function copyPip(command, button) {
     if (!navigator.clipboard) return;
     navigator.clipboard.writeText(command).then(function() {
-      button.classList.add('copied');
-      var label = button.querySelector('.copy-label');
-      var original = label ? label.textContent : '';
-      if (label) label.textContent = 'copied ✓';
+      button.classList.add("copied");
+      var label = button.querySelector(".copy-label");
+      var original = label ? label.textContent : "";
+      if (label) label.textContent = "copied";
       setTimeout(function() {
-        button.classList.remove('copied');
+        button.classList.remove("copied");
         if (label) label.textContent = original;
       }, 1600);
     });
   }
 
-  // SMOOTH THEME SWITCHER
   function updateThemeUI(theme) {
-    const doc = document.documentElement;
-    const icon = document.getElementById('theme-icon');
-    const label = document.getElementById('theme-label');
-    if (theme === 'dark') {
-      doc.setAttribute('data-theme', 'dark');
-      if (icon) icon.textContent = '☀️';
-      if (label) label.textContent = 'Light';
-      localStorage.setItem('theme', 'dark');
+    var doc = document.documentElement;
+    var icon = document.getElementById("theme-icon");
+    var label = document.getElementById("theme-label");
+    var meta = document.getElementById("theme-color-meta");
+    if (theme === "dark") {
+      doc.setAttribute("data-theme", "dark");
+      if (icon) icon.innerHTML = SUN_SVG;
+      if (label) label.textContent = "Paper";
+      if (meta) meta.setAttribute("content", "#11100E");
+      try { localStorage.setItem("theme", "dark"); } catch (e) {}
     } else {
-      doc.removeAttribute('data-theme');
-      if (icon) icon.textContent = '🌙';
-      if (label) label.textContent = 'Dark';
-      localStorage.setItem('theme', 'light');
+      doc.removeAttribute("data-theme");
+      if (icon) icon.innerHTML = MOON_SVG;
+      if (label) label.textContent = "Dark";
+      if (meta) meta.setAttribute("content", "#FAF6EE");
+      try { localStorage.setItem("theme", "light"); } catch (e) {}
     }
   }
 
   function toggleTheme() {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    updateThemeUI(isDark ? 'light' : 'dark');
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    updateThemeUI(isDark ? "light" : "dark");
   }
 
-  // Initialize theme from saved localStorage or system preference
   (function() {
-    var saved = localStorage.getItem('theme');
-    if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      updateThemeUI('dark');
-    } else {
-      updateThemeUI('light');
-    }
+    selectTerm("streamspec");
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    updateThemeUI(saved === "dark" ? "dark" : "light");
   })();
 </script>
 

@@ -6,7 +6,7 @@
 <title>Inference Latency &amp; GPU Cost Optimization Audit · Prajwal Pujari</title>
 <meta name="description" content="A 5-day empirical systems audit for teams running open-weight LLMs in production. Find where GPU spend and tail latency go, with measured evidence from your own serving stack.">
 <link rel="canonical" href="https://prajwal-pujari.vercel.app/audit.html">
-<meta name="theme-color" content="#FAF8F5">
+<meta name="theme-color" content="#FAF6EE" id="theme-color-meta">
 
 <!-- OpenGraph / Social Metadata -->
 <meta property="og:type" content="website">
@@ -28,58 +28,85 @@
   "description": "A 5-day empirical teardown of LLM serving clusters to find where GPU spend and tail latency go, with measured evidence."
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23181512'/><path d='M9 23V9h5.8c2.6 0 4.2 1.3 4.2 3.5S17.4 16 14.8 16H11.8V23H9zm2.8-9.2h2.7c1.1 0 1.8-.5 1.8-1.3s-.7-1.3-1.8-1.3h-2.7v2.6zM20.5 23v-4.5H23V23h-2.5z' fill='%23FAF6EE'/><rect x='20.5' y='9' width='2.5' height='7' fill='%23E67E5A'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
   try {
-    var saved = localStorage.getItem("theme");
-    if (saved) {
-      document.documentElement.dataset.theme = saved;
-    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    if (localStorage.getItem("theme") === "dark") {
       document.documentElement.dataset.theme = "dark";
+      var meta = document.getElementById("theme-color-meta");
+      if (meta) meta.setAttribute("content", "#11100E");
     }
   } catch (e) {}
 </script>
 <style>
   :root {
-    --bg: #FAF8F5;
-    --bg-subtle: #F3EFE9;
-    --surface: #FFFFFF;
-    --border: #E6E1D6;
-    --border-light: #ECE7DD;
-    --text: #1C1B18;
-    --text-muted: #57534D;
-    --text-dim: #858076;
-    --accent: #9A3412;
-    --accent-bg: #FBEFE9;
-    --accent-hover: #C2410C;
-    --green: #15803D;
-    --green-bg: #ECFDF5;
-    --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-    --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    --bg: #FAF6EE;
+    --bg-subtle: #F2ECE0;
+    --surface: #F7F2E7;
+    --nav-bg: rgba(250, 246, 238, 0.9);
+    --border: #DDD5C7;
+    --border-strong: #1D1A16;
+    --text: #1D1A16;
+    --text-muted: #574F46;
+    --text-dim: #736A5E;
+    --accent: #8C2D19;
+    --accent-hover: #722211;
+    --accent-soft: rgba(140, 45, 25, 0.08);
+    --measured: #15803D;
+    --measured-bg: rgba(21, 128, 61, 0.08);
+    --measured-border: rgba(21, 128, 61, 0.24);
+    --term-bg: #181512;
+    --term-surface: #221E1A;
+    --term-border: #322C26;
+    --term-text: #EDE8DE;
+    --term-muted: #B6AEA2;
+    --term-accent: #E67E5A;
+    --term-green: #4ADE80;
   }
 
   [data-theme="dark"] {
-    --bg: #0D0E11;
-    --bg-subtle: #14151A;
-    --surface: #17181F;
-    --border: #23252E;
-    --border-light: #1C1E26;
-    --text: #F3F4F6;
-    --text-muted: #9CA3AF;
-    --text-dim: #6B7280;
-    --accent: #FB923C;
-    --accent-bg: rgba(251, 146, 60, 0.1);
-    --accent-hover: #FDBA74;
-    --green: #34D399;
-    --green-bg: rgba(52, 211, 153, 0.08);
-    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --bg: #11100E;
+    --bg-subtle: #191714;
+    --surface: #161411;
+    --nav-bg: rgba(17, 16, 14, 0.9);
+    --border: #2C2823;
+    --border-strong: #EDE8DE;
+    --text: #F3EFE7;
+    --text-muted: #B0A89D;
+    --text-dim: #8D857A;
+    --accent: #E67E5A;
+    --accent-hover: #F29A7C;
+    --accent-soft: rgba(230, 126, 90, 0.11);
+    --measured: #4ADE80;
+    --measured-bg: rgba(74, 222, 128, 0.09);
+    --measured-border: rgba(74, 222, 128, 0.26);
+    --term-bg: #1A1714;
+    --term-surface: #231F1B;
+    --term-border: #342E28;
+    --term-text: #F3EFE7;
+    --term-muted: #B0A89D;
+    --term-accent: #E67E5A;
+    --term-green: #4ADE80;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--text);
+  }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -97,26 +124,34 @@
   body {
     background-color: var(--bg);
     color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 15px;
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15.5px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.2s ease, color 0.2s ease;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 3px;
   }
 
   /* TOP NAVIGATION */
   .top-nav {
     border-bottom: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: var(--card-shadow);
   }
   .nav-inner {
-    max-width: 680px;
+    max-width: 1060px;
     margin: 0 auto;
-    padding: 14px 22px;
+    padding: 13px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -124,18 +159,28 @@
   }
   .nav-brand {
     font-family: 'Newsreader', Georgia, serif;
-    font-size: 1.25rem;
+    font-size: 1.32rem;
     font-weight: 500;
     color: var(--text);
     text-decoration: none;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .brand-edition {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
   }
   .nav-right {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 18px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
+    font-size: 0.77rem;
   }
   .nav-back {
     color: var(--text-muted);
@@ -146,247 +191,332 @@
     color: var(--accent);
   }
   .theme-btn {
-    background: var(--bg-subtle);
+    background: transparent;
     border: 1px solid var(--border);
-    padding: 5px 11px;
-    border-radius: 6px;
+    padding: 5px 10px;
+    border-radius: 4px;
     cursor: pointer;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     color: var(--text);
     font-weight: 500;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease;
+    transition: border-color 150ms ease, transform 150ms ease;
   }
   .theme-btn:hover {
-    border-color: var(--text-dim);
+    border-color: var(--accent);
   }
   .theme-btn:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
+  }
+  .theme-btn svg {
+    width: 13px;
+    height: 13px;
   }
 
-  /* MAIN CONTAINER */
+  /* PAGE SHELL */
   .container {
-    max-width: 680px;
+    max-width: 1060px;
     margin: 0 auto;
-    padding: 50px 22px 110px;
+    padding: 44px 24px 92px;
   }
 
-  /* HEADER */
-  .header {
-    margin-bottom: 40px;
+  /* HERO SPLIT */
+  .hero-split {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 40px;
+    align-items: start;
+    padding-bottom: 44px;
+    border-bottom: 2px solid var(--border-strong);
   }
-  .tag {
+  .monograph-kicker {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.76rem;
+    font-size: 0.72rem;
     color: var(--accent);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 10px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    margin-bottom: 12px;
     display: block;
   }
   .title {
     font-family: 'Newsreader', Georgia, serif;
-    font-size: 2.3rem;
-    font-weight: 500;
+    font-size: clamp(2rem, 3.4vw, 2.65rem);
+    font-weight: 400;
     letter-spacing: -0.025em;
-    line-height: 1.2;
-    margin-bottom: 14px;
+    line-height: 1.14;
+    margin-bottom: 16px;
     color: var(--text);
   }
   .lead {
-    font-size: 1.05rem;
+    font-size: 1.01rem;
     color: var(--text-muted);
-    line-height: 1.65;
+    line-height: 1.7;
+    max-width: 52ch;
     margin-bottom: 24px;
   }
-
-  /* IMPACT STATS ROW */
-  .impact-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+  .actions-row {
+    display: flex;
     gap: 12px;
-    margin: 28px 0 36px;
+    flex-wrap: wrap;
   }
-  @media (max-width: 600px) {
-    .impact-row { grid-template-columns: 1fr; }
-  }
-  .impact-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px;
-    box-shadow: var(--card-shadow), var(--rim-light);
-  }
-  .impact-val {
+  .btn-primary {
+    background: var(--border-strong);
+    color: var(--bg);
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 4px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--accent);
-    margin-bottom: 4px;
-  }
-  .impact-label {
-    font-size: 0.78rem;
-    color: var(--text-dim);
-    line-height: 1.4;
-  }
-
-  /* SECTION LABELS */
-  .section-title {
     font-size: 0.8rem;
+    font-weight: 600;
+    transition: opacity 0.15s ease, transform 150ms ease;
+  }
+  .btn-primary:hover {
+    opacity: 0.88;
+  }
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 4px;
     font-family: 'JetBrains Mono', monospace;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-dim);
-    margin: 48px 0 18px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: border-color 0.15s ease, color 0.15s ease, transform 150ms ease;
+  }
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .btn-outline:active {
+    transform: scale(0.98);
   }
 
-  /* PAIN POINTS */
-  .point-item {
+  /* RIGHT TERMINAL BRIEF CARD */
+  .terminal {
+    background: var(--term-bg);
+    color: var(--term-text);
+    border: 1px solid var(--term-border);
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: 'JetBrains Mono', monospace;
+    box-shadow: 0 18px 40px -18px rgba(24, 21, 18, 0.35);
+  }
+  .term-bar {
+    background: var(--term-surface);
+    border-bottom: 1px solid var(--term-border);
+    padding: 9px 14px;
+    font-size: 0.72rem;
+    color: var(--term-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .term-bar-accent {
+    color: var(--term-accent);
+    font-weight: 600;
+  }
+  .term-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 0.79rem;
+  }
+  .spec-item {
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--term-border);
+  }
+  .spec-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .spec-val {
+    color: var(--term-accent);
+    font-weight: 600;
+    font-size: 0.92rem;
+    margin-bottom: 3px;
+  }
+  .spec-label {
+    color: var(--term-muted);
+    line-height: 1.5;
+  }
+
+  /* EDITORIAL SECTIONS */
+  .section-block {
+    padding-top: 48px;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 12px;
     margin-bottom: 22px;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .section-head-left {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  .section-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .section-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  /* 2-COLUMN RULED FAILURE MODES */
+  .points-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 36px;
+  }
+  .point-item {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
   }
   .point-title {
-    font-size: 1.05rem;
-    font-weight: 600;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.24rem;
+    font-weight: 500;
     color: var(--text);
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
   .point-desc {
     color: var(--text-muted);
     font-size: 0.94rem;
-    line-height: 1.6;
+    line-height: 1.65;
   }
 
-  /* AUDIT PHASES */
+  /* ROADMAP ROWS */
+  .phase-list {
+    display: flex;
+    flex-direction: column;
+  }
   .phase-item {
-    margin-bottom: 26px;
-    padding-bottom: 22px;
-    border-bottom: 1px solid var(--border-light);
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 28px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
   }
   .phase-item:last-child {
     border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
   }
   .phase-head {
     display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin-bottom: 6px;
+    flex-direction: column;
+    gap: 6px;
   }
   .phase-badge {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     color: var(--accent);
-    background: var(--bg-subtle);
-    padding: 2px 7px;
-    border-radius: 4px;
-    border: 1px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
   }
   .phase-title {
-    font-size: 1.08rem;
-    font-weight: 600;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 500;
     color: var(--text);
   }
   .phase-desc {
     color: var(--text-muted);
-    font-size: 0.94rem;
-    line-height: 1.6;
+    font-size: 0.95rem;
+    line-height: 1.66;
   }
 
-  /* DELIVERABLES BOX */
-  .deliverables-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 24px;
-    margin: 24px 0;
-    box-shadow: var(--card-shadow), var(--rim-light);
-  }
-  .deliverables-box h3 {
-    font-size: 1.15rem;
-    font-weight: 600;
-    margin-bottom: 12px;
-    color: var(--text);
+  /* DELIVERABLES SPLIT */
+  .deliverables-split {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 32px;
+    align-items: start;
   }
   .deliverables-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    font-size: 0.93rem;
+    gap: 12px;
+    font-size: 0.95rem;
     color: var(--text-muted);
-    line-height: 1.55;
+    line-height: 1.62;
+  }
+  .deliverables-list li {
+    padding-left: 18px;
+    position: relative;
   }
   .deliverables-list li::before {
-    content: "✓ ";
-    color: var(--green);
-    font-weight: bold;
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--measured);
   }
-
-  /* GUARANTEE NOTE */
-  .guarantee-note {
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 16px;
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-    margin: 24px 0;
-  }
-
-  /* ACTIONS ROW */
-  .actions-row {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-top: 30px;
-  }
-  .btn-primary {
-    background: var(--text);
-    color: var(--bg);
-    text-decoration: none;
-    padding: 10px 20px;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: opacity 0.15s ease, transform 150ms ease;
-  }
-  .btn-primary:hover {
-    opacity: 0.9;
-  }
-  .btn-primary:active {
-    transform: scale(0.97);
-  }
-  .btn-outline {
-    background: transparent;
+  .deliverables-list strong {
     color: var(--text);
-    border: 1px solid var(--border);
-    text-decoration: none;
-    padding: 10px 20px;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: border-color 0.15s ease, transform 150ms ease;
   }
-  .btn-outline:hover {
-    border-color: var(--text-dim);
+
+  .guarantee-note {
+    background: var(--term-bg);
+    color: var(--term-muted);
+    border: 1px solid var(--term-border);
+    border-radius: 8px;
+    padding: 20px 22px;
+    font-size: 0.91rem;
+    line-height: 1.64;
   }
-  .btn-outline:active {
-    transform: scale(0.97);
+  .guarantee-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--term-green);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .guarantee-note strong {
+    color: var(--term-text);
   }
 
   /* FOOTER */
   .footer {
-    margin-top: 80px;
-    padding-top: 24px;
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 20px 24px 48px;
     border-top: 1px solid var(--border);
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-family: 'JetBrains Mono', monospace;
     color: var(--text-dim);
     display: flex;
@@ -400,7 +530,33 @@
     text-decoration: none;
   }
   .footer a:hover {
-    color: var(--text);
+    color: var(--accent);
+  }
+
+  @media (max-width: 880px) {
+    .hero-split,
+    .points-grid,
+    .phase-item,
+    .deliverables-split {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .container {
+      padding: 28px 18px 64px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .nav-inner {
+      padding: 10px 16px;
+    }
+    .brand-edition {
+      display: none;
+    }
+    .nav-right {
+      gap: 12px;
+      font-size: 0.74rem;
+    }
   }
 </style>
 </head>
@@ -409,11 +565,15 @@
 <!-- TOP NAVIGATION -->
 <nav class="top-nav">
   <div class="nav-inner">
-    <a href="/" class="nav-brand">Prajwal Pujari</a>
+    <a href="/" class="nav-brand">
+      <span>Prajwal Pujari</span>
+      <span class="brand-edition">Inference Systems</span>
+    </a>
     <div class="nav-right">
-      <a href="/" class="nav-back">← Back to Overview</a>
+      <a href="/" class="nav-back">&lt;- Overview</a>
       <button class="theme-btn" onclick="toggleTheme()" id="theme-btn" aria-label="Toggle light or dark mode">
-        <span id="theme-icon">🌙</span> <span id="theme-label">Dark</span>
+        <span id="theme-icon" aria-hidden="true"></span>
+        <span id="theme-label">Dark</span>
       </button>
     </div>
   </div>
@@ -421,164 +581,198 @@
 
 <main class="container">
 
-  <!-- HEADER -->
-  <header class="header">
-    <span class="tag">Fixed-Scope Systems Audit</span>
-    <h1 class="title">Inference Latency &amp; GPU Cost Optimization Audit</h1>
-    <p class="lead">
-      A targeted 5-day empirical teardown of your open-weight LLM serving clusters (vLLM, SGLang, Ollama, or custom PyTorch runtimes). We identify the memory bottlenecks, queuing stalls, and quantization misalignments that cause high cloud bills and tail latency jitter.
-    </p>
-
-    <!-- IMPACT STATS -->
-    <div class="impact-row">
-      <div class="impact-card">
-        <div class="impact-val">Measured</div>
-        <div class="impact-label">Every finding backed by benchmark runs on your own stack</div>
-      </div>
-      <div class="impact-card">
-        <div class="impact-val">Open source</div>
-        <div class="impact-label">Built on servebench and infersize, so you can rerun every test</div>
-      </div>
-      <div class="impact-card">
-        <div class="impact-val">5 Days</div>
-        <div class="impact-label">Turnaround time from profiling to production fixes</div>
+  <!-- EDITORIAL + TERMINAL HERO -->
+  <section class="hero-split">
+    <div>
+      <span class="monograph-kicker">Fixed-Scope Systems Audit</span>
+      <h1 class="title">Inference Latency &amp; GPU Cost Optimization Audit</h1>
+      <p class="lead">
+        A targeted 5-day empirical teardown of your open-weight LLM serving clusters (vLLM, SGLang, Ollama, or custom PyTorch runtimes). We identify the memory bottlenecks, queuing stalls, and quantization misalignments that cause high cloud bills and tail latency jitter.
+      </p>
+      <div class="actions-row">
+        <a href="mailto:prajwalpujari16@gmail.com?subject=Inference%20Optimization%20Audit%20Inquiry&body=Hi%20Prajwal,%0D%0A%0D%0AWe%20are%20currently%20serving%20[Model%20Name]%20on%20[Hardware%20/%20Cloud%20Provider]%20and%20would%20like%20to%20schedule%20an%20Inference%20Optimization%20Audit.%0D%0A%0D%0AOur%20estimated%20monthly%20GPU%20spend%20is:%0D%0AOur%20primary%20bottleneck%20(latency/cost/OOM):" class="btn-primary">
+          Dispatch Audit Inquiry ↗
+        </a>
+        <a href="https://wa.me/916360012214?text=Hi%20Prajwal,%20I'm%20interested%20in%20the%20Inference%20Optimization%20Audit." target="_blank" rel="noopener noreferrer" class="btn-outline">
+          Direct Message ↗
+        </a>
       </div>
     </div>
-  </header>
+
+    <div class="terminal" aria-label="Audit scope summary">
+      <div class="term-bar">
+        <span>$ servebench audit --scope</span>
+        <span class="term-bar-accent">SPRINT BRIEF</span>
+      </div>
+      <div class="term-body">
+        <div class="spec-item">
+          <div class="spec-val">Measured</div>
+          <div class="spec-label">Every finding backed by benchmark runs on your own stack</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-val">Open source</div>
+          <div class="spec-label">Built on servebench and infersize, so you can rerun every test</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-val">5 Days</div>
+          <div class="spec-label">Turnaround time from profiling to production fixes</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- COMMON BOTTLENECKS -->
-  <div class="section-title">Where GPU Spend Gets Wasted</div>
-
-  <div class="point-item">
-    <div class="point-title">1. Head-of-Line Prefill Starvation</div>
-    <div class="point-desc">
-      A long incoming prompt (2,048+ tokens) takes over whole scheduling steps, stalling concurrent decoding streams and creating severe latency spikes. We configure Sarathi-style chunked prefill budgets to interleave prompt ingestion with active decodes.
+  <section class="section-block">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">02 //</span>
+        <h2 class="section-title">Where GPU Spend Gets Wasted</h2>
+      </div>
+      <span class="section-meta">4 failure modes</span>
     </div>
-  </div>
 
-  <div class="point-item">
-    <div class="point-title">2. Paged KV-Cache Memory Fragmentation</div>
-    <div class="point-desc">
-      Suboptimal block sizes and prefix allocation cause early request preemption and sudden CUDA Out-of-Memory faults during traffic spikes. We size cache block tables honestly based on empirical sequence length distributions.
+    <div class="points-grid">
+      <div class="point-item">
+        <h3 class="point-title">1. Head-of-Line Prefill Starvation</h3>
+        <p class="point-desc">
+          A long incoming prompt (2,048+ tokens) takes over whole scheduling steps, stalling concurrent decoding streams and creating severe latency spikes. We configure Sarathi-style chunked prefill budgets to interleave prompt ingestion with active decodes.
+        </p>
+      </div>
+
+      <div class="point-item">
+        <h3 class="point-title">2. Paged KV-Cache Memory Fragmentation</h3>
+        <p class="point-desc">
+          Suboptimal block sizes and prefix allocation cause early request preemption and sudden CUDA Out-of-Memory faults during traffic spikes. We size cache block tables honestly based on empirical sequence length distributions.
+        </p>
+      </div>
+
+      <div class="point-item">
+        <h3 class="point-title">3. Uncompressed FP16 Weight Inefficiency</h3>
+        <p class="point-desc">
+          Serving uncompressed FP16 weights can need more GPU memory, and more instances, than a quantized model would. We evaluate calibrated 4-bit (AWQ/GPTQ) and 8-bit precision and measure the accuracy and throughput trade-off on your workload.
+        </p>
+      </div>
+
+      <div class="point-item">
+        <h3 class="point-title">4. Premature Autoscaling Triggering</h3>
+        <p class="point-desc">
+          Autoscaling groups configured without empirical Memory Bandwidth Utilization (MBU) analysis can spin up new GPU instances while existing hardware still has headroom. We find the true saturation knee to right-size cluster policies.
+        </p>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="point-item">
-    <div class="point-title">3. Uncompressed FP16 Weight Inefficiency</div>
-    <div class="point-desc">
-      Serving uncompressed FP16 weights can need more GPU memory, and more instances, than a quantized model would. We evaluate calibrated 4-bit (AWQ/GPTQ) and 8-bit precision and measure the accuracy and throughput trade-off on your workload.
+  <!-- THE 5-DAY ROADMAP -->
+  <section class="section-block">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">03 //</span>
+        <h2 class="section-title">The 5-Day Audit Roadmap</h2>
+      </div>
+      <span class="section-meta">3 phases</span>
     </div>
-  </div>
 
-  <div class="point-item">
-    <div class="point-title">4. Premature Autoscaling Triggering</div>
-    <div class="point-desc">
-      Autoscaling groups configured without empirical Memory Bandwidth Utilization (MBU) analysis can spin up new GPU instances while existing hardware still has headroom. We find the true saturation knee to right-size cluster policies.
+    <div class="phase-list">
+      <div class="phase-item">
+        <div class="phase-head">
+          <span class="phase-badge">Days 1–2</span>
+          <h3 class="phase-title">Profiling &amp; Saturation Benchmarking</h3>
+        </div>
+        <p class="phase-desc">
+          We stress-test your serving cluster using <code>servebench</code> across concurrent request sweeps. We capture synchronized GPU telemetry, time-to-first-token (TTFT), inter-token latency (ITL), and P99 percentiles to locate your hardware's exact saturation knee.
+        </p>
+      </div>
+
+      <div class="phase-item">
+        <div class="phase-head">
+          <span class="phase-badge">Days 3–4</span>
+          <h3 class="phase-title">Paged KV-Cache &amp; Runtime Sizing</h3>
+        </div>
+        <p class="phase-desc">
+          We tune your chunk budgets, prefix caching hash tables, and virtual memory allocators. We calculate memory headroom for peak traffic so your servers are less likely to run out of memory or drop requests during spikes.
+        </p>
+      </div>
+
+      <div class="phase-item">
+        <div class="phase-head">
+          <span class="phase-badge">Day 5</span>
+          <h3 class="phase-title">Production Delivery &amp; Debrief</h3>
+        </div>
+        <p class="phase-desc">
+          We provide turnkey production Dockerfiles, launch flags, and configuration patches, followed by a 45-minute video walkthrough with your engineering lead to review findings and ensure a smooth rollout.
+        </p>
+      </div>
     </div>
-  </div>
-
-  <!-- THE 3-PHASE SPRINT -->
-  <div class="section-title">The 5-Day Audit Roadmap</div>
-
-  <div class="phase-item">
-    <div class="phase-head">
-      <span class="phase-badge">Days 1–2</span>
-      <span class="phase-title">Profiling &amp; Saturation Benchmarking</span>
-    </div>
-    <p class="phase-desc">
-      We stress-test your serving cluster using <code>servebench</code> across concurrent request sweeps. We capture synchronized GPU telemetry, time-to-first-token (TTFT), inter-token latency (ITL), and P99 percentiles to locate your hardware's exact saturation knee.
-    </p>
-  </div>
-
-  <div class="phase-item">
-    <div class="phase-head">
-      <span class="phase-badge">Days 3–4</span>
-      <span class="phase-title">Paged KV-Cache &amp; Runtime Sizing</span>
-    </div>
-    <p class="phase-desc">
-      We tune your chunk budgets, prefix caching hash tables, and virtual memory allocators. We calculate memory headroom for peak traffic so your servers are less likely to run out of memory or drop requests during spikes.
-    </p>
-  </div>
-
-  <div class="phase-item">
-    <div class="phase-head">
-      <span class="phase-badge">Day 5</span>
-      <span class="phase-title">Production Delivery &amp; Debrief</span>
-    </div>
-    <p class="phase-desc">
-      We provide turnkey production Dockerfiles, launch flags, and configuration patches, followed by a 45-minute video walkthrough with your engineering lead to review findings and ensure a smooth rollout.
-    </p>
-  </div>
+  </section>
 
   <!-- DELIVERABLES -->
-  <div class="section-title">What You Receive</div>
-
-  <div class="deliverables-box">
-    <h3>Turnkey Production Deliverables</h3>
-    <ul class="deliverables-list">
-      <li><strong>Telemetry &amp; Bottleneck Report</strong>: Roofline charts, P50/P90/P99 latency profiles, and memory allocation efficiency breakdowns.</li>
-      <li><strong>Production Configuration &amp; Dockerfile</strong>: Tuned runtime flags, chunk budgets, and quantization settings ready to merge into your deployment repo.</li>
-      <li><strong>45-Minute Engineering Debrief</strong>: Direct video session with your technical team to walk through every adjustment.</li>
-      <li><strong>14-Day Slack / Email Follow-up Support</strong>: Direct access for any post-deployment fine-tuning or scaling questions.</li>
-    </ul>
-  </div>
-
-  <div class="guarantee-note">
-    <strong>Performance Guarantee:</strong> If the audit does not identify at least a <strong>25% reduction in cloud GPU compute spend</strong> or a <strong>30% improvement in P99 token latency</strong>, you receive a full 100% refund.
-  </div>
-
-  <!-- ACTIONS -->
-  <div class="actions-row">
-    <a href="mailto:prajwalpujari16@gmail.com?subject=Inference%20Optimization%20Audit%20Inquiry&body=Hi%20Prajwal,%0D%0A%0D%0AWe%20are%20currently%20serving%20[Model%20Name]%20on%20[Hardware%20/%20Cloud%20Provider]%20and%20would%20like%20to%20schedule%20an%20Inference%20Optimization%20Audit.%0D%0A%0D%0AOur%20estimated%20monthly%20GPU%20spend%20is:%0D%0AOur%20primary%20bottleneck%20(latency/cost/OOM):" class="btn-primary">
-      Dispatch Audit Inquiry ↗
-    </a>
-    <a href="https://wa.me/916360012214?text=Hi%20Prajwal,%20I'm%20interested%20in%20the%20Inference%20Optimization%20Audit." target="_blank" rel="noopener noreferrer" class="btn-outline">
-      Direct Message ↗
-    </a>
-  </div>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div>Prajwal Pujari &copy; 2026 · Karnataka, India</div>
-    <div>
-      <a href="mailto:prajwalpujari16@gmail.com">prajwalpujari16@gmail.com</a>
+  <section class="section-block">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">04 //</span>
+        <h2 class="section-title">What You Receive</h2>
+      </div>
+      <span class="section-meta">Turnkey handoff</span>
     </div>
-  </footer>
+
+    <div class="deliverables-split">
+      <ul class="deliverables-list">
+        <li><strong>Telemetry &amp; Bottleneck Report</strong>: Roofline charts, P50/P90/P99 latency profiles, and memory allocation efficiency breakdowns.</li>
+        <li><strong>Production Configuration &amp; Dockerfile</strong>: Tuned runtime flags, chunk budgets, and quantization settings ready to merge into your deployment repo.</li>
+        <li><strong>45-Minute Engineering Debrief</strong>: Direct video session with your technical team to walk through every adjustment.</li>
+        <li><strong>14-Day Slack / Email Follow-up Support</strong>: Direct access for any post-deployment fine-tuning or scaling questions.</li>
+      </ul>
+
+      <div class="guarantee-note">
+        <div class="guarantee-title">Terms &amp; Guarantee</div>
+        <strong>Performance Guarantee:</strong> If the audit does not identify at least a <strong>25% reduction in cloud GPU compute spend</strong> or a <strong>30% improvement in P99 token latency</strong>, you receive a full 100% refund.
+      </div>
+    </div>
+  </section>
 
 </main>
 
+<!-- FOOTER -->
+<footer class="footer">
+  <div>Prajwal Pujari &copy; 2026 · Karnataka, India</div>
+  <div>
+    <a href="mailto:prajwalpujari16@gmail.com">prajwalpujari16@gmail.com</a>
+  </div>
+</footer>
+
 <script>
-  // SMOOTH THEME SWITCHER
+  var SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  var MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
   function updateThemeUI(theme) {
-    const doc = document.documentElement;
-    const icon = document.getElementById('theme-icon');
-    const label = document.getElementById('theme-label');
-    if (theme === 'dark') {
-      doc.setAttribute('data-theme', 'dark');
-      if (icon) icon.textContent = '☀️';
-      if (label) label.textContent = 'Light';
-      localStorage.setItem('theme', 'dark');
+    var doc = document.documentElement;
+    var icon = document.getElementById("theme-icon");
+    var label = document.getElementById("theme-label");
+    var meta = document.getElementById("theme-color-meta");
+    if (theme === "dark") {
+      doc.setAttribute("data-theme", "dark");
+      if (icon) icon.innerHTML = SUN_SVG;
+      if (label) label.textContent = "Paper";
+      if (meta) meta.setAttribute("content", "#11100E");
+      try { localStorage.setItem("theme", "dark"); } catch (e) {}
     } else {
-      doc.removeAttribute('data-theme');
-      if (icon) icon.textContent = '🌙';
-      if (label) label.textContent = 'Dark';
-      localStorage.setItem('theme', 'light');
+      doc.removeAttribute("data-theme");
+      if (icon) icon.innerHTML = MOON_SVG;
+      if (label) label.textContent = "Dark";
+      if (meta) meta.setAttribute("content", "#FAF6EE");
+      try { localStorage.setItem("theme", "light"); } catch (e) {}
     }
   }
 
   function toggleTheme() {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    updateThemeUI(isDark ? 'light' : 'dark');
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    updateThemeUI(isDark ? "light" : "dark");
   }
 
-  // Initialize theme from saved localStorage or system preference
   (function() {
-    var saved = localStorage.getItem('theme');
-    if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      updateThemeUI('dark');
-    } else {
-      updateThemeUI('light');
-    }
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    updateThemeUI(saved === "dark" ? "dark" : "light");
   })();
 </script>
 
