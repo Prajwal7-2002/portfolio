@@ -113,6 +113,7 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -750,10 +751,10 @@
     <article class="project">
       <div class="project-header">
         <a href="https://github.com/Prajwal7-2002/mini-infer" target="_blank" rel="noopener noreferrer" class="project-name">mini-infer</a>
-        <span class="project-tag">v0.4.0 · PyPI</span>
+        <span class="project-tag">v0.3.0 · PyPI</span>
       </div>
       <p class="project-desc">
-        A small continuous-batching inference engine built in pure PyTorch. Implements paged KV-cache memory allocation and iteration-level scheduling from scratch to demonstrate how modern serving systems avoid fragmentation and batch requests dynamically.
+        A continuous-batching inference engine built in pure PyTorch. Implements paged KV-cache memory allocation, radix prefix caching, iteration-level scheduling, speculative decoding, and an OpenAI-compatible HTTP server with tool calling and FIM completions.
       </p>
 
       <div class="pip-row">
@@ -763,12 +764,13 @@
         </button>
       </div>
 
-      <div class="project-stats">26.4 tok/s at concurrency=4 on RTX 3050 · 3.1x batch speedup</div>
+      <div class="project-stats">26.4 tok/s at c=4 on RTX 3050 (3.1x batch speedup) · 2.2x–7.0x prefix-cache TTFT</div>
 
       <div class="project-links">
         <a href="https://github.com/Prajwal7-2002/mini-infer" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://pypi.org/project/mini-infer/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
         <a href="https://huggingface.co/spaces/prajwalpujari16/mini-infer" target="_blank" rel="noopener noreferrer">Hugging Face Space ↗</a>
+        <a href="https://prajwal7-2002.github.io/mini-infer/" target="_blank" rel="noopener noreferrer">Docs ↗</a>
       </div>
 
       <details class="project-breakdown">
@@ -783,11 +785,11 @@
           </div>
           <div class="breakdown-item">
             <div class="breakdown-label">The Mechanism</div>
-            <div class="breakdown-text">Virtual memory block manager mapping non-contiguous GPU physical slots to logical token positions. Iteration-level continuous scheduling injects new prompt prefill passes alongside active decode tokens without waiting for previous requests to finish.</div>
+            <div class="breakdown-text">Virtual memory block manager mapping non-contiguous GPU physical slots to logical token positions with radix prefix hashing and vectorized paged-KV decode. Iteration-level continuous scheduling interleaves prompt prefill alongside active decode steps, paired with an OpenAI-compatible SSE server (tool calls, <code>/v1/completions</code> FIM) and workspace <code>mini-infer code</code> CLI.</div>
           </div>
           <div class="breakdown-item">
             <div class="breakdown-label">Silicon Verification</div>
-            <div class="breakdown-text">Benchmarked against Qwen2.5 and SmolLM2 on RTX 3050 Laptop GPU. Achieved 26.4 tok/s aggregate throughput at c=4 concurrency (3.1x the throughput of a single user, 24 requests per level).</div>
+            <div class="breakdown-text">Benchmarked against Qwen2.5-0.5B on RTX 3050 Laptop (24 requests/level): 26.4 tok/s aggregate at c=4 (3.1x single-user throughput) and 2.2x–7.0x prefix-cache TTFT speedup. On Qwen2.5-1.5B (int8 KV, 3,271.8 MB peak VRAM), OpenAI tool calling (3.802 s) and FIM autocomplete (1.067 s) passed, while autonomous multi-step repo bugfixes scored 0/3 at 1.5B scale.</div>
           </div>
         </div>
       </details>
@@ -856,7 +858,7 @@
         </button>
       </div>
 
-      <div class="project-stats">8 validated files (24 concurrency rows) across 2 GPUs · CI physics check</div>
+      <div class="project-stats">8 validated files (24 concurrency rows) across 2 GPUs · M3/M4 accuracy tracking</div>
 
       <div class="project-links">
         <a href="https://github.com/Prajwal7-2002/runsonmine" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -877,11 +879,11 @@
           </div>
           <div class="breakdown-item">
             <div class="breakdown-label">The Mechanism</div>
-            <div class="breakdown-text"><code>servebench submit</code> runs a fixed 1, 2, and 4 concurrent user workload with AC/battery, clock, and power telemetry while stripping hostnames, IPs, and prompts. CI validates every pull request against memory-bandwidth bounds before publishing to the static site and Hugging Face dataset.</div>
+            <div class="breakdown-text"><code>servebench submit</code> runs a fixed 1, 2, and 4 concurrent user workload with AC/battery, clock, and power telemetry while stripping hostnames, IPs, and prompts (with a GitHub issue JSON template fallback). CI validates every PR against memory-bandwidth bounds before publishing static leaderboard, M3 "Will it run?" (using <code>infersize</code> fallback), and M4 prediction-accuracy pages.</div>
           </div>
           <div class="breakdown-item">
             <div class="breakdown-label">Silicon Verification</div>
-            <div class="breakdown-text">8 validated result files (24 concurrency rows across RTX 3050 Laptop and Dual Tesla T4). On an RTX 3050 laptop (Ollama 0.35.1, qwen2.5:0.5b Q4_K_M), single-user decode measured 164 tok/s vs a 444 tok/s roofline ceiling. 26/26 tests pass in CI.</div>
+            <div class="breakdown-text">8 validated result files (24 concurrency rows across RTX 3050 Laptop and Dual Tesla T4). On an RTX 3050 laptop (Ollama 0.35.1, qwen2.5:0.5b Q4_K_M), single-user decode measured 164 tok/s vs a 444 tok/s roofline ceiling; across all n=8 rows, <code>infersize</code> median prediction error is 76.9%. 26/26 tests pass in CI.</div>
           </div>
         </div>
       </details>
@@ -942,7 +944,7 @@
         <span class="project-tag">v0.2.3 · PyPI</span>
       </div>
       <p class="project-desc">
-        A CPU-based discrete-event simulator for benchmarking LLM scheduler policies (chunked prefill, prefix caching, prefill-decode disaggregation) without renting GPU clusters. Calibrated against real Ollama serving runs within ±12%.
+        A CPU-based discrete-event simulator for benchmarking LLM scheduler policies (chunked prefill, prefix caching, prefill-decode disaggregation) without renting GPU clusters. Evaluated on held-out Ollama and mini-infer runs (TPOT within ±12% in 7 of 11 rows; TTFT still diverges on larger models).
       </p>
 
       <div class="pip-row">
@@ -976,7 +978,7 @@
           </div>
           <div class="breakdown-item">
             <div class="breakdown-label">Silicon Verification</div>
-            <div class="breakdown-text">On held-out real runs (RTX 3050 laptop), simulated time-per-output-token (TPOT) was within ±12% in 7 of 11 rows; time-to-first-token predictions are still off for larger models.</div>
+            <div class="breakdown-text">On held-out real runs (RTX 3050 laptop), simulated time-per-output-token (TPOT) was within ±12% in 7 of 11 rows (6/7 Ollama, 1/4 mini-infer); time-to-first-token predictions remain off for larger models.</div>
           </div>
         </div>
       </details>
@@ -1034,10 +1036,10 @@
     <div class="card-tag">03 // UPSTREAM CODE</div>
     <div class="card-header-row">
       <h2 class="card-section-title">Upstream Contributions</h2>
-      <span class="card-section-meta">ModelCloud/GPTQModel</span>
+      <span class="card-section-meta">8 merged PRs · 3 repos</span>
     </div>
     <p style="color: var(--text-muted); font-size: 0.93rem; margin-bottom: 12px;">
-      Merged pull requests in <strong>ModelCloud/GPTQModel</strong> (production LLM quantization library):
+      Merged pull requests across open-source LLM quantization engines, unified SDK adapters, and serving simulators:
     </p>
 
     <div class="table-wrap">
@@ -1051,10 +1053,42 @@
         </thead>
         <tbody>
           <tr>
+            <td><a href="https://github.com/casys-kaist/llmservingsim/pull/92" target="_blank" rel="noopener noreferrer" class="pr-id">#92</a></td>
+            <td>
+              Snapshot per-batch computed token counts in <code>Scheduler._build_batch()</code> for <code>Scheduler.add_done()</code> with speculative rollback, preventing premature TTFT recording and KV release under <code>pp_size &gt; 1</code> chunked prefill (<a href="https://github.com/casys-kaist/llmservingsim/issues/91" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none;">#91</a>)
+              <span class="pr-file">casys-kaist/llmservingsim · serving/core/scheduler.py, request.py · <a href="https://github.com/casys-kaist/llmservingsim/pull/92" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
+            </td>
+            <td style="text-align: right;"><span class="badge-merged">Merged ✓</span></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/mozilla-ai/any-llm/pull/1650" target="_blank" rel="noopener noreferrer" class="pr-id">#1650</a></td>
+            <td>
+              Replaced <code>@abstractmethod</code> completion and embedding converter stubs on <code>AnyLLM</code> with non-abstract <code>NotImplementedError</code> defaults across capability-restricted providers (<a href="https://github.com/mozilla-ai/any-llm/issues/1486" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none;">#1486</a>)
+              <span class="pr-file">mozilla-ai/any-llm · src/any_llm/any_llm.py, providers/typesafe, voyage · <a href="https://github.com/mozilla-ai/any-llm/pull/1650" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
+            </td>
+            <td style="text-align: right;"><span class="badge-merged">Merged ✓</span></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/ModelCloud/GPTQModel/pull/5175" target="_blank" rel="noopener noreferrer" class="pr-id">#5175</a></td>
+            <td>
+              Bounded token-row activation capture to the sampling budget and added a streaming reservoir for AWQ and ParoQuant calibration (<a href="https://github.com/ModelCloud/GPTQModel/issues/5137" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none;">#5137</a>)
+              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/looper/awq_processor.py, paro_processor.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/5175" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
+            </td>
+            <td style="text-align: right;"><span class="badge-merged">Merged ✓</span></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/ModelCloud/GPTQModel/pull/4399" target="_blank" rel="noopener noreferrer" class="pr-id">#4399</a></td>
+            <td>
+              Omitted forced <code>offload_state_dict</code> and <code>offload_buffers</code> during checkpoint loading to prevent unintended <code>TMPDIR</code> disk copies (<a href="https://github.com/ModelCloud/GPTQModel/issues/4385" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none;">#4385</a>)
+              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/models/loader.py, gptqmodel/utils/bitblas.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4399" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
+            </td>
+            <td style="text-align: right;"><span class="badge-merged">Merged ✓</span></td>
+          </tr>
+          <tr>
             <td><a href="https://github.com/ModelCloud/GPTQModel/pull/4145" target="_blank" rel="noopener noreferrer" class="pr-id">#4145</a></td>
             <td>
-              Pass residual, alibi, and mask tensors during Bloom AWQ module forward replay and reject unsafe norm folds
-              <span class="pr-file">📁 gptqmodel/models/bloom.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4145" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
+              Passed residual, alibi, and mask tensors during Bloom AWQ module forward replay and rejected unsafe norm folds
+              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/models/bloom.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4145" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
             </td>
             <td style="text-align: right;"><span class="badge-merged">Merged ✓</span></td>
           </tr>
@@ -1062,15 +1096,15 @@
             <td><a href="https://github.com/ModelCloud/GPTQModel/pull/4142" target="_blank" rel="noopener noreferrer" class="pr-id">#4142</a></td>
             <td>
               Scoped deterministic PyTorch algorithms in GPU weighted k-means (VPTQ)
-              <span class="pr-file">📁 gptqmodel/quantization/vptq/kmeans.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4142" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
+              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/quantization/vptq/kmeans.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4142" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
             </td>
             <td style="text-align: right;"><span class="badge-merged">Merged ✓</span></td>
           </tr>
           <tr>
             <td><a href="https://github.com/ModelCloud/GPTQModel/pull/4096" target="_blank" rel="noopener noreferrer" class="pr-id">#4096</a></td>
             <td>
-              Repaired `hf_repack_layer` and `hf_pack_layer` GPTQ v1 qzero bit-packing alignment
-              <span class="pr-file">📁 gptqmodel/models/auto.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4096" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
+              Repaired <code>hf_repack_layer</code> and <code>hf_pack_layer</code> GPTQ v1 qzero bit-packing alignment
+              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/models/auto.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4096" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
             </td>
             <td style="text-align: right;"><span class="badge-merged">Merged ✓</span></td>
           </tr>
@@ -1078,7 +1112,7 @@
             <td><a href="https://github.com/ModelCloud/GPTQModel/pull/4029" target="_blank" rel="noopener noreferrer" class="pr-id">#4029</a></td>
             <td>
               Standardized multi-EOS stop lists, tokenizer unpacking, and OpenAI/vLLM request parsing
-              <span class="pr-file">📁 gptqmodel/adapter.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4029" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
+              <span class="pr-file">ModelCloud/GPTQModel · gptqmodel/adapter.py · <a href="https://github.com/ModelCloud/GPTQModel/pull/4029" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">View diff ↗</a></span>
             </td>
             <td style="text-align: right;"><span class="badge-merged">Merged ✓</span></td>
           </tr>
