@@ -1292,7 +1292,7 @@
         <span class="section-num">03 //</span>
         <h2 class="section-title">Upstream Contributions</h2>
       </div>
-      <span class="section-meta">8 merged PRs · 3 repos</span>
+      <span class="section-meta">13 merged PRs · 3 repos</span>
     </div>
     <p style="color: var(--text-muted); font-size: 0.94rem; margin-top: 10px;">
       Merged pull requests across open-source LLM quantization engines, unified SDK adapters, and serving simulators:
@@ -1308,6 +1308,46 @@
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <td><a href="https://github.com/casys-kaist/llmservingsim/pull/106" target="_blank" rel="noopener noreferrer" class="pr-id">#106</a></td>
+            <td>
+              Fixed P/D <code>Scheduler.add_done()</code>, <code>Scheduler._build_batch()</code>, and <code>_partition_pd_finished_reqs()</code> to count prefill's first output token in <code>gen_t</code> and complete 1-output-token requests on the prefill instance without KV transfer or an empty decode step (<a href="https://github.com/casys-kaist/llmservingsim/issues/105" target="_blank" rel="noopener noreferrer" class="pr-inline-link">#105</a>)
+              <span class="pr-file">casys-kaist/llmservingsim · serving/core/scheduler.py, serving/__main__.py · <a href="https://github.com/casys-kaist/llmservingsim/pull/106" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
+            </td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/casys-kaist/llmservingsim/pull/104" target="_blank" rel="noopener noreferrer" class="pr-id">#104</a></td>
+            <td>
+              Fixed <code>Scheduler.add_decode()</code> KV reservation around <code>self.kv.allocate_slots()</code> so decode-side prefix-cache hits are not added on top of prefilled <code>req.num_computed_tokens</code>, preventing 2x KV block over-reservation and false admission failures (<a href="https://github.com/casys-kaist/llmservingsim/issues/103" target="_blank" rel="noopener noreferrer" class="pr-inline-link">#103</a>)
+              <span class="pr-file">casys-kaist/llmservingsim · serving/core/scheduler.py · <a href="https://github.com/casys-kaist/llmservingsim/pull/104" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
+            </td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/casys-kaist/llmservingsim/pull/101" target="_blank" rel="noopener noreferrer" class="pr-id">#101</a></td>
+            <td>
+              Fixed <code>Scheduler._build_batch()</code> so <code>Batch.pd_kv_send_tokens</code> includes <code>req.prefix_cache_hit</code> when <code>computed_before == req.prefix_cache_hit</code>, keeping P/D KV transfer sizing accurate without double-counting later chunks (<a href="https://github.com/casys-kaist/llmservingsim/issues/100" target="_blank" rel="noopener noreferrer" class="pr-inline-link">#100</a>)
+              <span class="pr-file">casys-kaist/llmservingsim · serving/core/scheduler.py · <a href="https://github.com/casys-kaist/llmservingsim/pull/101" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
+            </td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/mozilla-ai/any-llm/pull/1740" target="_blank" rel="noopener noreferrer" class="pr-id">#1740</a></td>
+            <td>
+              Offloaded <code>self._client_for_timeout(...)</code> via <code>asyncio.to_thread</code> in <code>BedrockProvider._amessages</code> so boto3 timeout client construction and service-model loading do not block the asyncio event loop (<a href="https://github.com/mozilla-ai/any-llm/issues/1739" target="_blank" rel="noopener noreferrer" class="pr-inline-link">#1739</a>)
+              <span class="pr-file">mozilla-ai/any-llm · src/any_llm/providers/bedrock/bedrock.py · <a href="https://github.com/mozilla-ai/any-llm/pull/1740" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
+            </td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/mozilla-ai/any-llm/pull/1738" target="_blank" rel="noopener noreferrer" class="pr-id">#1738</a></td>
+            <td>
+              Guarded <code>extract_reasoning_from_response</code> against non-text content items (such as <code>ResponseOutputRefusal</code>) lacking <code>.text</code>, preventing <code>AttributeError</code> in <code>FireworksProvider._aresponses</code> (<a href="https://github.com/mozilla-ai/any-llm/issues/1737" target="_blank" rel="noopener noreferrer" class="pr-inline-link">#1737</a>)
+              <span class="pr-file">mozilla-ai/any-llm · src/any_llm/providers/fireworks/utils.py · <a href="https://github.com/mozilla-ai/any-llm/pull/1738" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
+            </td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
+          </tr>
           <tr>
             <td><a href="https://github.com/casys-kaist/llmservingsim/pull/92" target="_blank" rel="noopener noreferrer" class="pr-id">#92</a></td>
             <td>
@@ -1457,7 +1497,7 @@
         ["gpu", "RTX 3050 Laptop (6 GB VRAM)", "normal"],
         ["envelope", "70W TGP · PCIe 4.0 x4", "normal"],
         ["cuda / torch", "CUDA 12.4 · PyTorch 2.5", "ok"],
-        ["upstream merged", "8 PRs across 3 external repos", "ok"]
+        ["upstream merged", "13 PRs across 3 external repos", "ok"]
       ],
       foot: "Profiled on constrained single-card laptop silicon"
     }
