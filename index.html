@@ -1292,10 +1292,10 @@
         <span class="section-num">03 //</span>
         <h2 class="section-title">Upstream Contributions</h2>
       </div>
-      <span class="section-meta">13 merged PRs · 3 repos</span>
+      <span class="section-meta">17 merged PRs · 5 repos</span>
     </div>
     <p style="color: var(--text-muted); font-size: 0.94rem; margin-top: 10px;">
-      Merged pull requests across open-source LLM quantization engines, unified SDK adapters, and serving simulators:
+      Merged pull requests across open-source LLM serving runtimes, quantization engines, unified SDK adapters, and simulators:
     </p>
 
     <div class="table-wrap">
@@ -1308,6 +1308,38 @@
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <td><a href="https://github.com/casys-kaist/llmservingsim/pull/108" target="_blank" rel="noopener noreferrer" class="pr-id">#108</a></td>
+            <td>
+              Updated <code>TieredKVCacheManager.get_computed_blocks()</code> to recompute only the final token on full-prompt CPU/CXL prefix-cache hits while recalling all storage chunks, eliminating <code>Scheduler._schedule_waiting</code> stalls (<a href="https://github.com/casys-kaist/llmservingsim/issues/107" target="_blank" rel="noopener noreferrer" class="pr-inline-link">#107</a>)
+              <span class="pr-file">casys-kaist/llmservingsim · serving/core/kv_cache_manager.py · <a href="https://github.com/casys-kaist/llmservingsim/pull/108" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
+            </td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/InferMatrixLab/vllm-rlt/pull/270" target="_blank" rel="noopener noreferrer" class="pr-id">#270</a></td>
+            <td>
+              Added per-step <code>new_step_starts()</code>, <code>take_new_block_ids()</code>, and <code>take_kv_cache_block_copies()</code> lifecycle handling in <code>LoopScheduler</code> with CoW block release in <code>update_from_output()</code> and <code>shutdown()</code> (<a href="https://github.com/InferMatrixLab/vllm-rlt/issues/269" target="_blank" rel="noopener noreferrer" class="pr-inline-link">#269</a>)
+              <span class="pr-file">InferMatrixLab/vllm-rlt · vllm_rlt/core/scheduler.py, tests/plugin/test_mamba_prefix_cache.py · <a href="https://github.com/InferMatrixLab/vllm-rlt/pull/270" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
+            </td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/NetX-lab/Frontier/pull/69" target="_blank" rel="noopener noreferrer" class="pr-id">#69</a></td>
+            <td>
+              Added <code>if request is None: break</code> guards in the <code>duration</code> and <code>num_requests</code> loops of <code>SyntheticRequestGenerator._generate_requests()</code> so exhausted trace generators stop cleanly (<a href="https://github.com/NetX-lab/Frontier/issues/68" target="_blank" rel="noopener noreferrer" class="pr-inline-link">#68</a>)
+              <span class="pr-file">NetX-lab/Frontier · frontier/request_generator/synthetic_request_generator.py · <a href="https://github.com/NetX-lab/Frontier/pull/69" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
+            </td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/NetX-lab/Frontier/pull/75" target="_blank" rel="noopener noreferrer" class="pr-id">#75</a></td>
+            <td>
+              Omitted <code>type</code> kwarg for <code>BooleanOptionalAction</code> flags in <code>create_from_cli_args()</code>, fixing CLI parsing and <code>--help</code> on Python 3.14 (<a href="https://github.com/NetX-lab/Frontier/issues/74" target="_blank" rel="noopener noreferrer" class="pr-inline-link">#74</a>)
+              <span class="pr-file">NetX-lab/Frontier · frontier/config/flat_dataclass.py · <a href="https://github.com/NetX-lab/Frontier/pull/75" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
+            </td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
+          </tr>
           <tr>
             <td><a href="https://github.com/casys-kaist/llmservingsim/pull/106" target="_blank" rel="noopener noreferrer" class="pr-id">#106</a></td>
             <td>
@@ -1497,7 +1529,7 @@
         ["gpu", "RTX 3050 Laptop (6 GB VRAM)", "normal"],
         ["envelope", "70W TGP · PCIe 4.0 x4", "normal"],
         ["cuda / torch", "CUDA 12.4 · PyTorch 2.5", "ok"],
-        ["upstream merged", "13 PRs across 3 external repos", "ok"]
+        ["upstream merged", "17 PRs across 5 external repos", "ok"]
       ],
       foot: "Profiled on constrained single-card laptop silicon"
     }
