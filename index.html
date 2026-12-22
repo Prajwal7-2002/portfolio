@@ -1292,7 +1292,7 @@
         <span class="section-num">03 //</span>
         <h2 class="section-title">Upstream Contributions</h2>
       </div>
-      <span class="section-meta">17 merged PRs · 5 repos</span>
+      <span class="section-meta">18 merged PRs · 6 repos</span>
     </div>
     <p style="color: var(--text-muted); font-size: 0.94rem; margin-top: 10px;">
       Merged pull requests across open-source LLM serving runtimes, quantization engines, unified SDK adapters, and simulators:
@@ -1308,6 +1308,14 @@
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <td><a href="https://github.com/intel/auto-round/pull/2628" target="_blank" rel="noopener noreferrer" class="pr-id">#2628</a></td>
+            <td>
+              Added <code>:config=&lt;name&gt;</code> / <code>:subset=&lt;name&gt;</code> dataset spec parsing in <code>_get_dataset_impl</code>, <code>config_name</code> forwarding with <code>get_dataset_config_names</code> fallback in <code>_get_generic_dataset</code>, and per-config streaming schema error recovery in <code>get_ultradata_agent_dataset</code> (<a href="https://github.com/intel/auto-round/issues/2616" target="_blank" rel="noopener noreferrer" class="pr-inline-link">#2616</a>)
+              <span class="pr-file">intel/auto-round · auto_round/calib_dataset.py, docs/step_by_step.md · <a href="https://github.com/intel/auto-round/pull/2628" target="_blank" rel="noopener noreferrer" class="pr-inline-link">View diff ↗</a></span>
+            </td>
+            <td style="text-align: right;"><span class="badge-merged">Merged</span></td>
+          </tr>
           <tr>
             <td><a href="https://github.com/casys-kaist/llmservingsim/pull/108" target="_blank" rel="noopener noreferrer" class="pr-id">#108</a></td>
             <td>
@@ -1529,7 +1537,7 @@
         ["gpu", "RTX 3050 Laptop (6 GB VRAM)", "normal"],
         ["envelope", "70W TGP · PCIe 4.0 x4", "normal"],
         ["cuda / torch", "CUDA 12.4 · PyTorch 2.5", "ok"],
-        ["upstream merged", "17 PRs across 5 external repos", "ok"]
+        ["upstream merged", "18 PRs across 6 external repos", "ok"]
       ],
       foot: "Profiled on constrained single-card laptop silicon"
     }
